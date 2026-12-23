@@ -13,11 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: knapp, direkt, Lernwerkzeug für die Hosentasche – Schwester-App von KlausurFit VWL
-   IDEA: Prüfungsbogen mit Spickzettel – nur was in der Klausur zählt
-   PICTURE: die Karteikarte bzw. Rechenaufgabe selbst, groß oben
-   COLOUR+TYPE: Weiß, Kobalt #1240e0, Gelb #ffd84a, Schwarz; Schibsted Grotesk
-   LAYOUT: eine Spalte, 4 Tabs unten wie VWL: Karten, Rechnen, Formeln, Plan */
+/* KlausurFit BWL v3 – nach Wichtigkeit sortiert: Plan → Thema (Merken, Rezept, Beispiel, Üben, Altklausur) */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#070b1a);--ink:light-dark(#0b0f1a,#e8ecf8);--mut:light-dark(#4f586e,#9aa5c0);
 --co:#1240e0;--coi:light-dark(#1240e0,#8aa5ff);--ye:light-dark(#ffe58a,#4a3c08);--yei:light-dark(#3a2c00,#ffe58a);
@@ -97,249 +93,88 @@ details.sol>summary{cursor:pointer;color:var(--coi);font-weight:700;min-height:3
 .kern{font-size:18px;font-weight:700;line-height:1.35;margin:10px 0 4px}
 @media(max-width:600px){.fld{grid-template-columns:minmax(0,1fr) minmax(0,120px)}.fc .q{font-size:19px}.fm{grid-template-columns:1fr;gap:2px}.fr>span{white-space:normal;text-align:center}table{font-size:13px}td,th{padding:5px 4px}}
 @media(prefers-reduced-motion:no-preference){.fc{transition:transform .15s}.fc:active{transform:scale(.99)}}
+.flow{display:block;width:100%;max-width:420px;margin:10px auto;color:var(--ink)}.flow rect,.flow path{fill:none;stroke:currentColor;stroke-width:1.4}.flow .l{stroke-width:1.2}.flow text{font:600 11px system-ui,sans-serif;text-anchor:middle;fill:currentColor;stroke:none}.flow text.s{font-weight:400;font-size:10px;fill:var(--mut)}.flow marker path{fill:currentColor;stroke:none}
+.stufe{margin:18px 0 26px}.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.sh h2{margin:0}.cnt{font-weight:800;color:var(--mut)}
+.stufe.s1 h2,.mh.s1{color:var(--coi)}.stufe.s3{opacity:.92}
+.trow{display:grid;grid-template-columns:38px minmax(0,1fr) 18px;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;margin:8px 0;font:inherit;cursor:pointer;min-height:58px}
+.stufe.s1 .trow{border-color:var(--co)}
+.trow .ck{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card);border:2px solid var(--line)}
+.trow.done .ck{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.trow .tt{display:flex;flex-direction:column}.trow .tt b{font-size:17px}.trow .go{font-size:24px;color:var(--mut)}
+.back{border:0;background:none;color:var(--coi);font:700 15px inherit;font-family:inherit;padding:8px 0;cursor:pointer;min-height:44px}
+.thead{border-left:6px solid var(--line);padding:2px 0 2px 12px;margin:6px 0}.thead.s1{border-color:var(--co)}.thead.s2{border-color:var(--ye)}
+.thead h2{margin:4px 0}.badge{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.sec{margin:22px 0}.sec h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 8px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;flex:none}
+.merk{display:grid;gap:8px}.mk{border:2px solid var(--co);border-radius:12px;padding:12px 14px;background:var(--card);line-height:1.6;position:relative}
+.mk .mq{display:block;margin-bottom:4px;padding-right:28px}.mk .tg{position:absolute;top:10px;right:10px}
+.warn{background:var(--ye);color:var(--yei);border-radius:10px;padding:10px 12px}
+.btn.big{display:block;width:100%;margin:12px 0;min-height:54px;font-size:16px}
+.mh{margin-top:28px}
 </style>
 </head>
 <body>
 <header>
 <h1>KlausurFit · BWL</h1>
-<p>Modul 3 · Stand LE 1–8 · nur was in der Klausur zählt</p>
+<p>Modul 3 · sortiert nach Wichtigkeit · nur was Punkte bringt</p>
 </header>
 <main>
+<section class="view on" id="v-plan">
+<div class="box blue"><b>So lernst du mit der App:</b> Arbeite Stufe 1 von oben nach unten durch. Pro Thema: auswendig lernen, was im Kasten steht, ein paar Aufgaben selbst rechnen, dann „Kann ich ✓“. Erst danach Stufe 2.</div>
+<div id="plist"></div>
+<h3>Klausur-Regeln</h3>
+<p class="small">120 Minuten. Nur Taschenrechner Casio FX-82 Solar II, Sharp EL 501X oder TI-30 ECO RS. Rechenweg immer zeigen, erst beim Ergebnis auf 2 Stellen runden (AZF 4 Stellen). Jede Aufgabe mit einem Satz zur Entscheidung abschließen. Leere Tabellenfelder entwerten (–).</p>
+</section>
 
-<section class="view on" id="v-karten">
-<div class="row" style="justify-content:space-between"><b>Was willst du lernen?</b><span class="small" id="cnt"></span></div>
-<details class="box" style="padding:8px 14px;margin:6px 0"><summary style="cursor:pointer;font-weight:700;min-height:32px;padding-top:4px" id="psum">Lerneinheiten wählen</summary>
-<div class="chips" id="bis"></div><div class="chips" id="parts"></div></details>
-<div class="chips" id="prio"></div>
-<div class="chips"><button class="chip" id="t-shuf">Mischen</button><button class="chip" id="t-known">Gewusste ausblenden</button><button class="chip" id="t-f">Nur Formeln</button></div>
+<section class="view" id="v-topic"><div id="tbody"></div></section>
+
+<section class="view" id="v-ueben">
+<h2>Rechentrainer</h2>
+<p class="small">Neue Zahlen bei jedem Klick. Komma oder Punkt geht beides, Prozent als Zahl (12,5). ★ = Stufe 1.</p>
+<select class="big" id="gen" aria-label="Aufgabenart"></select>
+<div id="u-trainer"></div>
+</section>
+
+<section class="view" id="v-abfrage">
+<h2>Abfrage</h2>
+<p class="small">Nur das, was du auswendig können musst – sonst nichts.</p>
+<div class="chips" id="lvl"><button class="chip" data-l="1">Stufe 1</button><button class="chip" data-l="2">Stufe 1 + 2</button><button class="chip" data-l="3">Alles</button></div>
+<details class="box" id="tdet" style="padding:6px 14px;margin:6px 0"><summary style="cursor:pointer;font-weight:700;min-height:36px;padding-top:6px" id="tsum">Themen</summary><div class="chips" id="tsel"></div></details>
+<div class="chips"><button class="chip" id="t-shuf">Mischen</button><button class="chip" id="t-f">Nur Formeln</button><button class="chip" id="t-hide">Gewusste ausblenden</button></div>
 <div class="bar"><i id="pbar" style="width:0"></i></div>
-<div class="small" id="ptxt"></div>
+<div class="row" style="justify-content:space-between"><span class="small" id="ptxt"></span><span class="small" id="pcnt"></span></div>
 <div class="fc" id="card" tabindex="0" role="button" aria-label="Karte umdrehen"></div>
 <div class="row" style="justify-content:space-between">
 <button class="btn ye" id="b-again">Nochmal</button>
 <button class="btn" id="b-prev">Zurück</button>
-<button class="btn pri" id="b-ok">Sitzt</button>
+<button class="btn pri" id="b-ok">Weiß ich</button>
 </div>
-<p class="small">Tippen dreht die Karte. Karten mit <b>F</b> sind Formeln – alle auf einen Blick unter „Formeln“. <button class="chip" id="b-reset" style="min-height:32px;padding:4px 10px">Fortschritt zurücksetzen</button></p>
+<p class="small">„Nochmal“ legt die Karte ans Ende des Stapels. <button class="chip" id="b-reset" style="min-height:32px;padding:4px 10px">Gewusste zurücksetzen</button></p>
 </section>
 
-<section class="view" id="v-rechnen">
-<h2>Rechentrainer</h2>
-<p class="small">Jede Aufgabe kommt so oder fast so in der Klausur. Zahlen sind jedes Mal neu. Komma oder Punkt geht beides, Prozent als Zahl (12,5).</p>
-<select class="big" id="gen" aria-label="Aufgabenart"></select>
-<div class="task" id="task"></div>
-<div class="row">
-<button class="btn pri" id="b-check">Prüfen</button>
-<button class="btn" id="b-sol">Lösungsweg</button>
-<button class="btn ye" id="b-new">Neue Zahlen</button>
-</div>
-<div class="small" id="score" style="margin-top:8px"></div>
-</section>
-
-<section class="view" id="v-formeln">
-<h2>Spickzettel</h2>
-<p class="small">Alle Formeln für die Rechenaufgaben. Grau: was du suchst. Fett: wie du es rechnest. Rot: typischer Fehler.</p>
-
-<h3>Wertkategorien (LE 2)</h3>
-<div class="fbox">
-<div class="fm"><span class="fl">Liquide Mittel</span><span class="fx">Kasse + Bankguthaben</span></div>
-<div class="fm"><span class="fl">Geldvermögen</span><span class="fx">LM + Forderungen − Verbindlichkeiten</span></div>
-</div>
-
-<h3>Kosten und Kennzahlen (LE 3)</h3>
-<div class="fbox">
-<div class="fm"><span class="fl">Gesamtkosten</span><span class="fx">K = K<sub>f</sub> + k<sub>v</sub> · x</span></div>
-<div class="fm"><span class="fl">Stückkosten</span><span class="fx">k = <span class="fr"><span>K</span><span>x</span></span> = <span class="fr"><span>K<sub>f</sub></span><span>x</span></span> + k<sub>v</sub></span></div>
-<div class="fm"><span class="fl">Erlös, Gewinn</span><span class="fx">E = p · x &nbsp;&nbsp; G = E − K</span></div>
-<div class="fm"><span class="fl">Produktivität</span><span class="fx"><span class="fr"><span>Output</span><span>Input</span></span> <small>nur Mengen, z. B. Stück je Stunde</small></span></div>
-<div class="fm"><span class="fl">Wirtschaftlichkeit</span><span class="fx"><span class="fr"><span>Erlöse</span><span>Kosten</span></span></span></div>
-<div class="fm"><span class="fl">Effektivität</span><span class="fx"><span class="fr"><span>Ist</span><span>Soll</span></span></span></div>
-<div class="fm"><span class="fl">Umsatzrentabilität</span><span class="fx"><span class="fr"><span>G</span><span>E</span></span></span></div>
-<div class="fm"><span class="fl">EK-Rentabilität</span><span class="fx"><span class="fr"><span>G</span><span>EK</span></span></span></div>
-<div class="fm"><span class="fl">GK-Rentabilität</span><span class="fx"><span class="fr"><span>G + FK-Zinsen</span><span>GK</span></span> <small>FK-Zinsen nicht vergessen</small></span></div>
-<div class="fm"><span class="fl">EK-Anteil, GK</span><span class="fx"><span class="fr"><span>EK</span><span>GK</span></span> &nbsp;&nbsp; GK = EK + FK</span></div>
-<div class="fm"><span class="fl">Aus Quote zurück</span><span class="fx">GK = <span class="fr"><span>EK</span><span>EK-Quote</span></span> &nbsp; bzw. &nbsp; GK = <span class="fr"><span>FK</span><span>FK-Quote</span></span></span></div>
-<div class="fm"><span class="fl">Liquidität 1. Grades</span><span class="fx"><span class="fr"><span>LM</span><span>kurzfr. Verbindlichkeiten</span></span></span></div>
-<div class="fm"><span class="fl">Liquidität 2. Grades</span><span class="fx"><span class="fr"><span>LM + kurzfr. Forderungen</span><span>kurzfr. Verbindlichkeiten</span></span></span></div>
-<div class="fm"><span class="fl">Liquidität 3. Grades</span><span class="fx"><span class="fr"><span>LM + kurzfr. Ford. + Vorräte</span><span>kurzfr. Verbindlichkeiten</span></span></span></div>
-</div>
-
-<h3>Kostenvergleichsrechnung (LE 4)</h3>
-<div class="fbox">
-<div class="fm"><span class="fl">Anschaffungswert</span><span class="fx">Preis + Nebenkosten − Nachlässe <small>Skonto, Rabatt abziehen; Transport, Makler dazu</small></span></div>
-<div class="fm"><span class="fl">kalk. Abschreibung</span><span class="fx"><span class="fr"><span>AW − RW</span><span>ND</span></span></span></div>
-<div class="fm"><span class="fl">kalk. Zinsen</span><span class="fx"><span class="fr"><span>AW + RW</span><span>2</span></span> · i <small>PLUS Restwert</small></span></div>
-<div class="fm"><span class="fl">Tabelle</span><span class="fx">Abschreibung + Zinsen = Kapitalkosten<br>+ sonstige Fixkosten = Fixkosten<br>+ variable Kosten = Gesamtkosten</span></div>
-<div class="fm"><span class="fl">Leasing / Miete</span><span class="fx">keine Abschreibung, keine Zinsen – Rate als sonstige Fixkosten</span></div>
-</div>
-
-<h3>Kritische Menge und Break-Even (LE 5)</h3>
-<div class="fbox">
-<div class="fm"><span class="fl">Kritische Menge</span><span class="fx">K<sub>f1</sub> + k<sub>v1</sub>·x = K<sub>f2</sub> + k<sub>v2</sub>·x → x = <span class="fr"><span>K<sub>f2</sub> − K<sub>f1</sub></span><span>k<sub>v1</sub> − k<sub>v2</sub></span></span></span></div>
-<div class="fm"><span class="fl">Break-Even-Menge</span><span class="fx">x = <span class="fr"><span>K<sub>f</sub></span><span>p − k<sub>v</sub></span></span></span></div>
-<div class="fm"><span class="fl">Deckungsbeitrag</span><span class="fx">db = p − k<sub>v</sub></span></div>
-</div>
-
-<h3>Nutzwertanalyse (LE 6)</h3>
-<div class="fbox">
-<div class="fm"><span class="fl">Wertpunkte</span><span class="fx">WP = <span class="fr"><span>WP<sub>max</sub></span><span>BW − SW</span></span> · (Ausprägung − SW) <small>bei Skala ab 0; „weniger ist besser“ einfach einsetzen</small></span></div>
-<div class="fm"><span class="fl">Nutzwertpunkte</span><span class="fx">WP · Gewicht, dann addieren</span></div>
-<div class="fm"><span class="fl">Lücken füllen</span><span class="fx">Gewicht = <span class="fr"><span>NWP</span><span>WP</span></span> &nbsp;&nbsp; WP = <span class="fr"><span>NWP</span><span>Gewicht</span></span></span></div>
-<div class="fm"><span class="fl">Gewicht (Präferenzmatrix)</span><span class="fx"><span class="fr"><span>Siege des Kriteriums</span><span>Summe aller Siege</span></span></span></div>
-<div class="fm"><span class="fl">Kostenwirksamkeitsindex</span><span class="fx"><span class="fr"><span>Kosten</span><span>Nutzwert</span></span> → kleinster gewinnt</span></div>
-</div>
-
-<h3>Kapitalwert (LE 7)</h3>
-<div class="fbox">
-<div class="fm"><span class="fl">Abzinsungsfaktor</span><span class="fx">AZF = <span class="fr"><span>1</span><span>(1 + i)<sup>t</sup></span></span> <small>auf 4 Stellen runden</small></span></div>
-<div class="fm"><span class="fl">Rückfluss</span><span class="fx">R = Einzahlungen − Auszahlungen</span></div>
-<div class="fm"><span class="fl">Barwert</span><span class="fx">R · AZF</span></div>
-<div class="fm"><span class="fl">Kapitalwert</span><span class="fx">Summe aller Barwerte <small>Anschaffung in t = 0, Restwert im letzten Jahr</small></span></div>
-<div class="fm"><span class="fl">Fehlt für KW = 0</span><span class="fx">Betrag in Jahr t = <span class="fr"><span>−KW</span><span>AZF<sub>t</sub></span></span></span></div>
-</div>
-
-<h3>Amortisation und interner Zinsfuß (LE 8)</h3>
-<div class="fbox">
-<div class="fm"><span class="fl">Amortisationsdauer</span><span class="fx">erstes Jahr, in dem die Summe der Barwerte ≥ 0 ist</span></div>
-<div class="fm"><span class="fl">IZF bei 2 Zahlungen</span><span class="fx">i = <span class="fr"><span>R<sub>n</sub></span><span>A<sub>0</sub></span></span><sup>1/n</sup> − 1</span></div>
-<div class="fm"><span class="fl">IZF bei 2 Jahren</span><span class="fx">q² − <span class="fr"><span>R<sub>1</sub></span><span>A<sub>0</sub></span></span>q − <span class="fr"><span>R<sub>2</sub></span><span>A<sub>0</sub></span></span> = 0 → p,q-Formel, i = q − 1</span></div>
-<div class="fm"><span class="fl">Entscheidung</span><span class="fx">IZF &gt; Kalkulationszins → investieren</span></div>
-</div>
-</section>
-
-<section class="view" id="v-plan">
-<h2>So bestehst du</h2>
-<div class="box blue"><b>BWL ist ein Rechenfach.</b> Fast alle Punkte kommen aus Rechenaufgaben, die sich in jeder Klausur wiederholen: Kostenvergleich mit kritischer Menge, Kapitalwert, Nutzwertanalyse, Wertkategorien-Tabelle. Wer die im Rechentrainer sicher kann, dazu den Spickzettel im Kopf hat und die Pflicht-Karten, hat genug Punkte.</div>
-
-<h3>Was in den letzten 4 Klausuren dran war</h3>
-<p class="small">SoSe 2025, WiSe 2025/26, SoSe 2026 und die Reiterstaffel-Klausur. Zahl = in wie vielen der 4.</p>
-<div id="freq"></div>
-
-<h3>Lernreihenfolge</h3>
-<ol>
-<li>Pro Lerneinheit zuerst unten „Erklärung“ lesen, dann den Spickzettel-Abschnitt dazu.</li>
-<li>Rechentrainer: Kostenvergleich, kritische Menge, Kapitalwert, Nutzwertanalyse, Wertkategorien. Jeden Tag je 2 Aufgaben.</li>
-<li>Karten nur „Pflicht“, bis alles sitzt.</li>
-<li>Altklausur-Aufgaben unten auf Papier rechnen, dann Lösung aufklappen.</li>
-<li>Zum Schluss „Wichtig“-Karten, „Basis“ nur wenn Zeit ist.</li>
-</ol>
-
-<h3>Erklärungen je Lerneinheit</h3>
-<p class="small">Wenn du ein Thema noch nicht verstanden hast: hier zuerst lesen. Kurz, mit Rechenrezept und Beispiel.</p>
-<div id="lessons"></div>
-
-<h3>Altklausur-Aufgaben</h3>
-<p class="small">Erst selbst rechnen, dann Lösung aufklappen.</p>
-<div id="cases"></div>
-
-<h3>Kommt noch (ab LE 9)</h3>
-<p class="small">Sobald die Folien da sind, ergänze ich die App.</p>
-<ul>
-<li><b>Entscheidungsregeln</b> (Laplace, Bayes, Maximax, Minimax, µ-σ) – in allen 4 Klausuren, <b>Pflicht</b></li>
-<li><b>Cäsar-Verschlüsselung</b> – in 2 von 4, leichte Punkte</li>
-<li>Flussdiagramm, Bearbeitungszeit, Personalbedarf · Organigramm, Leitungssysteme · Sensitivitätsanalyse der NWA – je 1 von 4</li>
-<li>New Public Management – 1 von 4, nur Multiple Choice</li>
-</ul>
-
-<h3>Von mir gestrichen (kam in den Klausuren nie dran)</h3>
-<ul>
-<li>Allgemeine vs. spezielle BWL, Funktionsbereiche, Betriebstypen-Tabelle, Formen öffentlicher Unternehmen im Detail, Zielhierarchie</li>
-<li>Aufwand/Ertrag, kalkulatorische Wagnisse, externes vs. internes Rechnungswesen</li>
-<li>Kennzahlen-Vergleichsarten, Grenzkosten, Durchlaufzeit, Krankheits- und Fluktuationsquote</li>
-<li>Prämissen der statischen Verfahren, 7 Konstellationen bei drei Kostenfunktionen, Differenzinvestition</li>
-</ul>
-<h3>Klausur-Regeln</h3>
-<p class="small">120 Minuten. Nur Taschenrechner Casio FX-82 Solar II, Sharp EL 501X oder TI-30 ECO RS. Rechenweg immer zeigen, erst beim Ergebnis auf 2 Stellen runden (AZF meist 4). Jede Aufgabe mit einem begründeten Satz abschließen. Leere Felder in Tabellen entwerten (–).</p>
+<section class="view" id="v-merk">
+<h2>Merkzettel</h2>
+<p class="small">Alles, was du auswendig können musst, auf einer Seite. Vor der Klausur einmal durchlesen.</p>
+<div id="mlist"></div>
 </section>
 </main>
 
 <nav class="tabs" aria-label="Bereiche">
-<button data-v="karten" class="on">Karten</button>
-<button data-v="rechnen">Rechnen</button>
-<button data-v="formeln">Formeln</button>
-<button data-v="plan">Plan</button>
+<button data-v="plan" class="on">Plan</button>
+<button data-v="ueben">Üben</button>
+<button data-v="abfrage">Abfrage</button>
+<button data-v="merk">Merkzettel</button>
 </nav>
 
 <script>
-/* ---------- KARTEN (kompakt, wie VWL) ----------
-   [LE, Prio 3 Pflicht / 2 Wichtig / 1 Basis, Frage, Antwort]. Formeln stehen auf dem Spickzettel, nicht hier. */
-const STAND=8;
-const PARTS=[[1,"LE 1 Grundbegriffe"],[2,"LE 2 Wertkategorien"],[3,"LE 3 Kennzahlen"],[4,"LE 4 Kostenvergleich"],[5,"LE 5 Krit. Menge, Break-Even"],[6,"LE 6 Nutzwertanalyse"],[7,"LE 7 Kapitalwert"],[8,"LE 8 IZF, relevante Zahlungen"]];
-const C=[
-[1,2,"Minimalprinzip vs. Maximalprinzip? Welches gilt für die Verwaltung?","<b>Minimalprinzip</b>: festes Ziel mit möglichst wenig Mitteln (billigster gleichwertiger Server).<br><b>Maximalprinzip</b>: feste Mittel, möglichst viel erreichen (80 € → möglichst viel Mehl).<br>Verwaltung: vor allem <b>Minimalprinzip</b>. Beides gleichzeitig („Optimalprinzip“) geht nicht."],
-[1,2,"Wo ist das Wirtschaftlichkeitsprinzip für die Verwaltung gesetzlich verankert?","<b>§ 7 BHO</b> (Wirtschaftlichkeit und Sparsamkeit, Wirtschaftlichkeitsuntersuchungen). Außerdem HGrG; Verfassungsrang über Art. 114 II GG (Bundesrechnungshof prüft)."],
-[1,2,"Systemindifferente Merkmale eines Betriebes nach Gutenberg?","1. Kombination von Produktionsfaktoren<br>2. Wirtschaftlichkeitsprinzip<br>3. Prinzip des finanziellen Gleichgewichts (Liquidität 1. Grades &gt; 1)"],
-[1,1,"Systembezogene Merkmale: Unternehmen vs. Verwaltung?","Unternehmen: Autonomieprinzip, erwerbswirtschaftliches Prinzip, Privateigentum.<br>Verwaltung: Organprinzip, Prinzip der Planerfüllung, Gemeineigentum."],
-[1,2,"Die drei Zielbeziehungen mit Beispiel?","<b>Komplementär</b>: fördern sich (Prozesse optimieren → mehr Gewinn).<br><b>Konkurrierend</b>: behindern sich (Personalabbau für weniger Kosten und mehr Output).<br><b>Indifferent</b>: egal füreinander (Bibliothek länger offen / besseres Kantinenessen)."],
-[1,1,"Sachziel vs. Formalziel? Was dominiert in der Verwaltung?","Sachziel: <b>was</b> geleistet wird (gesetzlicher Auftrag). Formalziel: <b>wie gut</b> (Gewinn, Wirtschaftlichkeit).<br>Verwaltung: <b>Sachzieldominanz</b>. Unternehmen: Formalzieldominanz (Gewinn)."],
-[1,1,"Nenne ein rechtlich selbstständiges Unternehmen des öffentlichen Rechts.","Anstalten (BImA, ITZ Bund), Körperschaften (IHK) oder Stiftungen des öffentlichen Rechts (Preußischer Kulturbesitz)."],
-[1,1,"Roh-, Hilfs- und Betriebsstoffe am Beispiel Schreinerei?","Rohstoff = Hauptbestandteil (Holz)<br>Hilfsstoff = Nebenbestandteil (Schrauben, Leim)<br>Betriebsstoff = wird verbraucht, steckt nicht im Produkt (Strom)"],
-
-[2,3,"Prüfschema Wertkategorien: Welche drei Fragen stellst du bei jedem Geschäftsvorfall?","1. Ändert sich <b>Kasse oder Bank</b>? → Einzahlung / Auszahlung<br>2. Ändert sich das <b>Geldvermögen</b> (LM + Forderungen − Verbindlichkeiten)? → Einnahme / Ausgabe<br>3. Wird für den Betriebszweck in <b>dieser Periode</b> etwas verbraucht oder erschaffen? → Kosten / Leistung"],
-[2,3,"Definiere „Ausgabe“. (Klausurfrage)","Ausgabe = <b>Verringerung des Geldvermögens</b>, also von liquiden Mitteln + Forderungen − Verbindlichkeiten.<br>Einnahme = Erhöhung des Geldvermögens."],
-[2,3,"Kosten vs. Leistung?","<b>Kosten</b> = betriebszweckbezogener <b>Werteverzehr</b> einer Periode (Mehl wird verbacken).<br><b>Leistung</b> = betriebszweckbezogener <b>Wertezuwachs</b> einer Periode (Brötchen gebacken und verkauft).<br>Ob Geld fließt, ist egal."],
-[2,3,"Wann sind Auszahlungen keine Kosten? Wann ist ein Verkauf keine Leistung?","Keine Kosten, wenn <b>betriebsfremd</b> (Spende, Geldstrafe), <b>periodenfremd</b> (Steuernachzahlung Vorjahr, Rechnung vom Vormonat) oder <b>noch nicht verbraucht</b> (Rohstoffe liegen im Lager).<br>Verkauf einer Anlage (Pkw, alter Kühlschrank) = Einzahlung + Einnahme, aber <b>keine Leistung</b>."],
-[2,3,"Zielkauf, Bezahlung, Darlehen, Tilgung – was liegt jeweils vor?","Kauf auf Ziel → nur <b>Ausgabe</b><br>Bezahlung dieser Rechnung → nur <b>Auszahlung</b><br>Darlehen aufnehmen → nur <b>Einzahlung</b><br>Darlehen tilgen → nur <b>Auszahlung</b><br>Darlehenszinsen zahlen → Auszahlung + Ausgabe + Kosten"],
-[2,3,"Abschreibung, kalkulatorischer Unternehmerlohn, kalkulatorische Zinsen?","Jeweils <b>nur Kosten</b> – es fließt kein Geld (Kosten ohne Ausgabe)."],
-[2,2,"Versicherung 1.000 € am 1.7. für 12 Monate im Voraus bezahlt. Und Miete für April + Mai im April bezahlt?","Versicherung: Auszahlung + Ausgabe 1.000, <b>Kosten nur 500</b> (Juli–Dezember).<br>Miete: Auszahlung + Ausgabe 4.000, <b>Kosten im April 2.000</b>."],
-[2,2,"Geld von der Bank abheben oder Kasse aufs Konto einzahlen?","Weder Ein-/Auszahlung noch Einnahme/Ausgabe – alle Felder <b>entwerten</b> (–)."],
-[2,2,"Liquide Mittel und Geldvermögen?","Liquide Mittel = Kasse + Bankguthaben<br>Geldvermögen = liquide Mittel + Forderungen − Verbindlichkeiten","F"],
-
-[3,3,"Die Kostenverläufe mit je einem Beispiel?","<b>Fix</b>: bleiben gleich (Miete, Kfz-Steuer)<br><b>Proportional</b>: steigen gleichmäßig (Benzin je km)<br><b>Degressiv</b>: steigen unterproportional (Mengenrabatt, Lerneffekte)<br><b>Progressiv</b>: steigen überproportional (Nachtschichtzuschläge)<br><b>Regressiv</b>: sinken (Heizkosten im vollen Hörsaal)<br><b>Sprungfix</b>: konstant, dann Sprung (zweiter Kopierer, zusätzlicher Kursraum)"],
-[3,2,"Fixkostendegression?","Je höher die Menge, desto geringer die <b>Fixkosten pro Stück</b> – die Stückkosten nähern sich den variablen Stückkosten an (Gesetz der Massenproduktion)."],
-[3,3,"Produktivität, Wirtschaftlichkeit, Effektivität – Unterschied?","<b>Produktivität</b>: Output ÷ Input in <b>Mengen</b> (Stück je Stunde).<br><b>Wirtschaftlichkeit</b> (Effizienz): Erlöse ÷ Kosten in <b>Euro</b> – „die Dinge richtig tun“.<br><b>Effektivität</b>: Ist ÷ Soll – „die richtigen Dinge tun“, braucht ein Soll."],
-[3,3,"Kennzahlen zuordnen (Klausur SoSe 26): Was misst welche Kennzahl?","Ziele erreicht? → <b>Effektivität</b><br>Gewinn je eingesetztes Kapital, interner Zinsfuß → <b>Rentabilität</b><br>Sparsamkeit, Kosten der Leistungserbringung → <b>Wirtschaftlichkeit</b><br>Stück je Personalstunde → <b>Arbeitsproduktivität</b><br>kurzfristig verfügbares Geld → <b>Liquidität</b><br>gesamter Werteverzehr, kritische Menge → <b>Kosten</b>"],
-[3,2,"Absolute vs. relative Kennzahl?","<b>Absolut</b>: Summe oder Differenz (Gewinn).<br><b>Relativ</b>: Verhältnis zweier Größen – Beziehungskennzahl (EKR), Gliederungskennzahl (Eigenkapitalanteil), Indexkennzahl.<br>Kostenwirksamkeitsindex = relativ."],
-[3,2,"Wann liegt finanzielles Gleichgewicht vor? Schwäche der Liquiditätsgrade?","Wenn alle fälligen Zahlungen jederzeit geleistet werden können: <b>Liquidität 1. Grades &gt; 100 %</b>.<br>Schwäche: Momentaufnahme, nur kurzfristige Verbindlichkeiten."],
-[3,3,"Gesamtkosten und Stückkosten?","K = K<sub>f</sub> + k<sub>v</sub> · x<br>k = <span class=\"fr\"><span>K</span><span>x</span></span> = <span class=\"fr\"><span>K<sub>f</sub></span><span>x</span></span> + k<sub>v</sub>","F"],
-[3,3,"Formeln Produktivität, Wirtschaftlichkeit, Effektivität?","Produktivität = <span class=\"fr\"><span>Output</span><span>Input</span></span> (Mengen)<br>Wirtschaftlichkeit = <span class=\"fr\"><span>Erlöse</span><span>Kosten</span></span> (Euro)<br>Effektivität = <span class=\"fr\"><span>Ist</span><span>Soll</span></span>","F"],
-[3,3,"Gewinn und die drei Rentabilitäten?","G = Erlöse − Kosten<br>Umsatzrentabilität = <span class=\"fr\"><span>G</span><span>Erlöse</span></span><br>EK-Rentabilität = <span class=\"fr\"><span>G</span><span>EK</span></span><br>GK-Rentabilität = <span class=\"fr\"><span>G + FK-Zinsen</span><span>GK</span></span> – <b>FK-Zinsen nicht vergessen</b>","F"],
-[3,2,"Gesamtkapital, wenn nur EK und EK-Quote (oder FK und FK-Quote) gegeben sind?","GK = EK + FK<br>GK = <span class=\"fr\"><span>EK</span><span>EK-Quote</span></span> bzw. GK = <span class=\"fr\"><span>FK</span><span>FK-Quote</span></span><br>Bsp.: FK 3.000 €, FK-Quote 1 % → GK = 300.000 €","F"],
-[3,2,"Liquidität 1., 2. und 3. Grades?","Nenner immer: <b>kurzfristige Verbindlichkeiten</b><br>1. Grad: liquide Mittel<br>2. Grad: + kurzfristige Forderungen<br>3. Grad: + Vorräte","F"],
-
-[4,3,"Kostenvergleichsrechnung: Ziel, Voraussetzung, Entscheidung?","Vergleich der <b>durchschnittlichen jährlichen Gesamtkosten</b>. Voraussetzung: <b>gleiche Menge und Qualität</b>. Gewählt wird die Alternative mit den <b>geringsten</b> Gesamtkosten (Minimalprinzip)."],
-[4,3,"Zeilen der KVR-Tabelle in der richtigen Reihenfolge?","kalk. Abschreibung<br>+ kalk. Zinsen = <b>Kapitalkosten</b><br>+ sonstige Fixkosten = <b>Fixkosten</b><br>+ variable Kosten = <b>Gesamtkosten</b>","F"],
-[4,3,"Wann setzt du keine Abschreibung und keine kalkulatorischen Zinsen an?","Bei <b>Miete/Leasing</b> und <b>Fremdbezug</b> – dann nur die Rate als sonstige Fixkosten. Grundstücke werden nicht abgeschrieben."],
-[4,2,"Warum kalkulatorische Zinsen – und warum auf (AW + RW) ÷ 2?","Das Geld steckt im Gerät und kann nicht anders angelegt werden → <b>Opportunitätskosten</b>. Im Durchschnitt der Nutzungsdauer ist (AW + RW) ÷ 2 gebunden."],
-[4,3,"Zwei Kritikpunkte an der Kostenvergleichsrechnung?","1. <b>Rein monetär</b> – nichtmonetäre Kriterien fehlen.<br>2. <b>Statisch</b> – nur ein Durchschnittsjahr, Zeitpunkt der Zahlungen egal (ungenauer als Kapitalwertmethode).<br>Außerdem: Erlöse fehlen."],
-[4,2,"Statische vs. dynamische Verfahren – welche gehören wohin?","<b>Statisch</b> (ein Durchschnittsjahr): Kostenvergleich, Rentabilitätsrechnung, statische Amortisation.<br><b>Dynamisch</b> (alle Jahre, Zinseszins): Kapitalwertmethode, interner Zinsfuß, dynamische Amortisation.<br>Nichtmonetär: Nutzwertanalyse."],
-[4,2,"KVR und Kapitalwertmethode kommen zu unterschiedlichen Ergebnissen. Welche gilt?","Die <b>Kapitalwertmethode</b>: Sie berücksichtigt alle Jahre und den Zeitpunkt der Zahlungen."],
-[4,2,"Wie berechnest du den Anschaffungswert?","Kaufpreis <b>+ Nebenkosten</b> (Transport, Installation, Makler) <b>− Nachlässe</b> (Rabatt, Skonto).","F"],
-[4,3,"Kalkulatorische Abschreibung und kalkulatorische Zinsen?","Abschreibung = <span class=\"fr\"><span>AW − RW</span><span>ND</span></span><br>Zinsen = <span class=\"fr\"><span>AW + RW</span><span>2</span></span> · i<br>Merke: Abschreibung <b>minus</b>, Zinsen <b>plus</b> Restwert.","F"],
-
-[5,3,"Kritische Menge: Was ist das, wie rechnest du sie, was schreibst du dazu?","Menge, bei der zwei Alternativen <b>gleich viel kosten</b>. Kostenfunktionen K = K<sub>f</sub> + k<sub>v</sub>·x gleichsetzen, nach x auflösen.<br>Satz: Darunter ist die Alternative mit den <b>niedrigeren Fixkosten</b> günstiger, darüber die mit den <b>niedrigeren variablen Kosten</b>.","F"],
-[5,2,"Wann gibt es keine kritische Menge?","Wenn eine Alternative <b>niedrigere Fixkosten und niedrigere variable Kosten</b> hat – kein Schnittpunkt, sie ist immer günstiger."],
-[5,3,"Kritische Menge vs. Break-Even-Menge?","Kritische Menge: <b>Kosten A = Kosten B</b> (Vergleich zweier Alternativen).<br>Break-Even: <b>Erlöse = Kosten</b> einer Alternative, Gewinn = 0 (Gewinnschwelle)."],
-[5,2,"Was ist der Deckungsbeitrag je Stück?","db = Preis − variable Stückkosten. So viel trägt jedes Stück zur Deckung der Fixkosten bei.","F"],
-[5,3,"Formel kritische Menge?","K<sub>f1</sub> + k<sub>v1</sub>·x = K<sub>f2</sub> + k<sub>v2</sub>·x<br>x = <span class=\"fr\"><span>K<sub>f2</sub> − K<sub>f1</sub></span><span>k<sub>v1</sub> − k<sub>v2</sub></span></span>","F"],
-[5,3,"Formel Break-Even-Menge?","x = <span class=\"fr\"><span>K<sub>f</sub></span><span>p − k<sub>v</sub></span></span> = <span class=\"fr\"><span>Fixkosten</span><span>Deckungsbeitrag je Stück</span></span>","F"],
-
-[6,3,"Ablauf der Nutzwertanalyse?","1. Kriterien mit bestem und schlechtestem Wert<br>2. Gewichtung (Summe 1)<br>3. Wertpunkte je Alternative (Skala oder Formel)<br>4. Wertpunkte × Gewicht = Nutzwertpunkte, addieren<br>5. K.O. prüfen, dann höchster Gesamtnutzwert gewinnt"],
-[6,3,"K.O.-Kriterium: Was passiert bei Unterschreiten des schlechtesten Werts – und bei Überschreiten des besten?","Schlechter als die Mindestanforderung → Alternative <b>scheidet aus</b>, auch mit den meisten Punkten.<br>Besser als der beste Wert → bleibt drin, bekommt die <b>Höchstpunktzahl</b>."],
-[6,3,"Ändert sich die Rangfolge, wenn man Skala 0–10 statt 0–100 nimmt?","<b>Nein.</b> Alle Punkte ändern sich im gleichen Verhältnis (Komma eine Stelle nach links), die Reihenfolge bleibt."],
-[6,3,"Nutzwertanalyse vs. Kostenvergleich: Unterschied, ein Vor- und ein Nachteil der NWA?","NWA bezieht <b>nichtmonetäre</b> (qualitative) Kriterien ein, KVR rechnet nur in Euro.<br>Vorteil: nichtmonetäre Kriterien berücksichtigt. Nachteil: <b>subjektiv</b> (Gewichte manipulierbar)."],
-[6,3,"Kostenwirksamkeitsindex: Was, welche Alternative, wann sinnlos?","Verbindet Kosten (KVR) und Nutzen (NWA): <b>Kosten ÷ Nutzwert</b> → kleinster Wert gewinnt (oder Nutzwert ÷ Kosten → größter).<br>Sinnlos, wenn die Kosten schon Kriterium der NWA sind. Ist eine relative Kennzahl.","F"],
-[6,2,"Präferenzmatrix – wozu und wie?","Zur <b>Gewichtung</b>: Jedes Kriterium paarweise mit jedem vergleichen, Siege zählen. Gewicht = Siege ÷ Summe aller Siege. Schränkt die Willkür ein.","F"],
-[6,2,"Lücken in einer NWA-Tabelle füllen – welche Rechnungen brauchst du?","NWP = WP × Gewicht → Gewicht = NWP ÷ WP und WP = NWP ÷ Gewicht. Fehlendes Gewicht = 1 − Summe der anderen.","F"],
-[6,3,"Formel Wertpunkte (lineare Umrechnung)?","WP = <span class=\"fr\"><span>WP<sub>max</sub></span><span>BW − SW</span></span> · (Ausprägung − SW)<br>BW = bester Wert, SW = schlechtester Wert. Gilt auch bei „weniger ist besser“ – einfach einsetzen.<br>Danach: Nutzwertpunkte = WP · Gewicht.","F"],
-
-[7,3,"Idee der Kapitalwertmethode und Entscheidungsregel?","Alle Zahlungen werden auf <b>heute abgezinst</b> und addiert (Geld heute ist mehr wert als später).<br>KW &gt; 0 → vorteilhaft. Mehrere Alternativen → <b>höchster</b> KW, auch wenn alle negativ sind (Verwaltung)."],
-[7,3,"Aufbau der Kapitalwert-Tabelle – worauf achten?","Spalten: t · Einzahlungen · Auszahlungen · Rückfluss · AZF · Barwert.<br>Anschaffung in <b>t = 0</b> (nicht abzinsen), Restwert als Einzahlung im <b>letzten Jahr</b>, AZF auf <b>4 Stellen</b> runden."],
-[7,3,"Was gehört nicht in die Kapitalwertmethode? Wie zählen Einsparungen?","Nur echte <b>Zahlungen</b> – keine Abschreibung, keine kalkulatorische Miete oder Zinsen.<br>Einsparungen (z. B. weniger Personalkosten) zählen als <b>Einzahlungen</b>."],
-[7,2,"Sofort zahlen mit Rabatt oder in Raten?","<b>Barwerte vergleichen</b>: Raten mit dem Marktzins abzinsen und addieren, mit dem Sofortbetrag vergleichen. Kleinerer Barwert gewinnt."],
-[7,2,"„Wie hoch müsste … sein, damit KW = 0?“","Fehlender Betrag in Jahr t = <b>−KW ÷ AZF<sub>t</sub></b>. Bei der Anschaffung (t = 0) einfach den KW abziehen.","F"],
-[7,1,"Prämissen der dynamischen Verfahren?","Vollkommener Kapitalmarkt (Sollzins = Habenzins), sichere Daten, Zahlungen am Jahresende."],
-[7,3,"Abzinsungsfaktor, Barwert, Kapitalwert?","AZF = <span class=\"fr\"><span>1</span><span>(1 + i)<sup>t</sup></span></span> – auf 4 Stellen runden<br>Rückfluss = Einzahlungen − Auszahlungen<br>Barwert = Rückfluss · AZF<br>Kapitalwert = Summe aller Barwerte","F"],
-
-[8,3,"Welche Zahlungen sind entscheidungsrelevant?","Prüffrage: <b>Ändert sich die Zahlung durch die Entscheidung?</b><br>Nein → weglassen und kurz begründen: schon bezahlt/beauftragt (Studie, Markttest = <b>Sunk Costs</b>), fällt ohnehin an (vorhandener Mitarbeiter ohne Zusatzgehalt, allgemeine Verwaltung).<br>Ja → rein: Kaufpreis, Erlöse, variable Auszahlungen, Abbau durch Fremdfirma, Verkauf der Altmaschine."],
-[8,3,"Nachfrage 700 Stück, Kapazität 600 – was setzt du an?","<b>600</b>. Absatz nie über der Kapazität (CleanWave, Markteinführung)."],
-[8,3,"Interner Zinsfuß: Definition und Entscheidung?","Der Zinssatz, bei dem der <b>Kapitalwert = 0</b> ist (Rendite der Investition).<br>Investieren, wenn <b>IZF &gt; Kalkulationszins</b> (dann ist auch KW &gt; 0)."],
-[8,3,"Wie rechnest du den IZF aus?","<b>Nur zwei Zahlungen</b> (heute, Jahr n): i = (R<sub>n</sub> ÷ A<sub>0</sub>)<sup>1/n</sup> − 1 (Whisky 25,99 %).<br><b>Zwei Jahre mit Rückflüssen</b>: durch −A<sub>0</sub> teilen, p,q-Formel, negative Lösung verwerfen.","F"],
-[8,2,"Dynamische Amortisationsdauer?","Barwerte in der KW-Tabelle <b>aufsummieren</b>. Das erste Jahr mit Summe ≥ 0 ist die Amortisationsdauer – immer ganze Jahre. Kürzere gewinnt.","F"],
-[8,1,"Normalinvestition?","Am Anfang eine Auszahlung, danach genau <b>ein Vorzeichenwechsel</b> der Rückflüsse – dann gibt es genau einen internen Zinsfuß."]
-];
-
-/* ---------- ZUORDNEN: Wertkategorien  [Ez, Az, En, Ag, L, K] ---------- */
+{
+const $=id=>document.getElementById(id);
+const de=(n,d=2)=>Number(n).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+const di=n=>Math.round(n).toLocaleString("de-DE");
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const r4=x=>Math.round(x*1e4)/1e4,r2=x=>Math.round(x*100)/100;
 const WK_COLS = ["Einzahlung","Auszahlung","Einnahme","Ausgabe","Leistung","Kosten"];
 const WK = [
 {w:1,le:2,src:"Folie LE 2 (eigene Lösung)",t:"Verkauf von Waren auf Ziel, 400 €.",v:[0,0,400,0,400,0],e:"Forderung ↑ → Geldvermögen ↑; betriebszweckbezogener Wertezuwachs."},
@@ -402,6 +237,15 @@ const WK = [
 ];
 /* ---------- FÄLLE (Klausuren, Fallsammlung, Folien) ---------- */
 function T(s){const rows=s.trim().split("\n").map(r=>r.split("|"));return '<div class="scroll"><table class="t"><thead><tr>'+rows[0].map(c=>"<th>"+c+"</th>").join("")+"</tr></thead><tbody>"+rows.slice(1).map(r=>"<tr>"+r.map((c,i)=>"<td"+(i&&/^[−\-–+]?[\d.,]+( ?(%|€|J\.|Jahre))?$/.test(c.trim())?' class="n"':"")+">"+c+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>"}
+const FLOW='<svg class="flow" viewBox="0 0 380 530" role="img" aria-label="Flussdiagramm Erstattungsanträge"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs><rect x="65" y="6" width="90" height="28" rx="14"/><text x="110" y="25">Start</text><rect x="40" y="58" width="140" height="34" rx="3"/><text x="110" y="73">A erfassen</text><text x="110" y="86" class="s">7 min</text><rect x="40" y="113" width="140" height="34" rx="3"/><text x="110" y="128">B formale Prüfung</text><text x="110" y="141" class="s">6 min</text><path d="M110 168L174 192L110 216L46 192Z"/><text x="110" y="196">vollständig?</text><rect x="40" y="245" width="140" height="34" rx="3"/><text x="110" y="260">C fachl. Prüfung</text><text x="110" y="273" class="s">15 min</text><path d="M110 300L174 324L110 348L46 324Z"/><text x="110" y="328">Rücksprache?</text><rect x="40" y="375" width="140" height="34" rx="3"/><text x="110" y="390">D Rücksprache</text><text x="110" y="403" class="s">5 min</text><rect x="40" y="435" width="140" height="34" rx="3"/><text x="110" y="450">F Bescheid</text><text x="110" y="463" class="s">10 min</text><rect x="65" y="496" width="90" height="28" rx="14"/><text x="110" y="515">Ende</text><rect x="230" y="175" width="140" height="34" rx="3"/><text x="300" y="190">E Nachforderung</text><text x="300" y="203" class="s">8 min</text><path d="M300 238L364 262L300 286L236 262Z"/><text x="300" y="266">nachgereicht?</text><path d="M110 34 L110 58" class="l" marker-end="url(#ar)"/><path d="M110 92 L110 113" class="l" marker-end="url(#ar)"/><path d="M110 147 L110 168" class="l" marker-end="url(#ar)"/><path d="M110 216 L110 245" class="l" marker-end="url(#ar)"/><text x="116" y="236" class="s" style="text-anchor:start">ja 70 %</text><path d="M110 279 L110 300" class="l" marker-end="url(#ar)"/><path d="M110 348 L110 375" class="l" marker-end="url(#ar)"/><text x="116" y="366" class="s" style="text-anchor:start">ja 40 %</text><path d="M110 409 L110 435" class="l" marker-end="url(#ar)"/><path d="M110 469 L110 496" class="l" marker-end="url(#ar)"/><path d="M174 192 L230 192" class="l" marker-end="url(#ar)"/><text x="180" y="186" class="s" style="text-anchor:start">nein 30 %</text><path d="M300 209 L300 238" class="l" marker-end="url(#ar)"/><path d="M236 262 L180 262" class="l" marker-end="url(#ar)"/><text x="234" y="256" class="s" style="text-anchor:end">ja 80 %</text><path d="M174 324 L212 324 L212 452 L180 452" class="l" marker-end="url(#ar)"/><text x="178" y="318" class="s" style="text-anchor:start">nein 60 %</text><path d="M300 286 L300 470 L182 470" class="l" marker-end="url(#ar)"/><text x="306" y="300" class="s" style="text-anchor:start">nein 20 %</text></svg>';
+const ORG='<svg class="flow" viewBox="-2 0 386 110" role="img" aria-label="Organigramm Bildungszentrum"><rect x="130" y="4" width="120" height="34" rx="3"/><text x="190" y="18">Präsident des</text><text x="190" y="31">Bildungszentrums</text><path class="l" d="M190 38V54M44 54H336M44 54V68M141 54V68M238 54V68M336 54V68"/><rect x="0" y="68" width="88" height="30" rx="3"/><text x="44" y="87">Verwaltung Z</text><rect x="97" y="68" width="88" height="30" rx="3"/><text x="141" y="87">Ausbildung 1</text><rect x="194" y="68" width="88" height="30" rx="3"/><text x="238" y="87">Fortbildung 2</text><rect x="292" y="68" width="88" height="30" rx="3"/><text x="336" y="87">Weiterbildung 3</text></svg>';
+const TABHZA=T(`Variante|Zeit|rel. H.|gewichtet
+A-B-C-F|38|0,42|15,96
+A-B-C-D-F|43|0,28|12,04
+A-B-E-C-F|46|0,144|6,62
+A-B-E-C-D-F|51|0,096|4,90
+A-B-E-F|31|0,06|1,86
+Summe||1|41,38`)+'mBZ = <b>41,38 min</b> je Antrag.';
 const FAELLE = [
 {w:2,le:1,id:"fs11",t:"Fallsammlung 1.1: Grundbegriffe",src:"Fallsammlung 1.1",x:"Kurze Wissensfragen.",
  p:[{q:"a) Systemindifferente Merkmale eines Betriebes nach Gutenberg?",a:"Kombination von Produktionsfaktoren, Wirtschaftlichkeitsprinzip, Prinzip des finanziellen Gleichgewichts."},
@@ -696,209 +540,70 @@ Rückflüsse|−600.000|330.000|255.000|222.500`)+"Jahr 3: Absatz auf 15.000 beg
 6. Abbau|||−5.000|relevant
 7. Alte Maschine|+5.000|||nur bei Kauf
 8. Verwaltung||||fällt ohnehin an
-Rückflüsse|−75.000|55.000|67.000|`)}]}
+Rückflüsse|−75.000|55.000|67.000|`)}]},
+{w:1,le:9,id:"bildung",t:"Bildungszentrum: Organigramm lesen",src:"Reiterstaffel-Klausur, Teil 3",x:`Alle Aus-, Fort- und Weiterbildungsaufgaben des Bundes werden in einem Bildungszentrum gebündelt. Die Referatsebene bleibt außer Betracht.${ORG}`,
+ p:[{q:"a) Was ist ein Organigramm?",a:"Grafische Darstellung der Aufbauorganisation einer Organisation."},
+    {q:"b) Welche Darstellungen von Organigrammen gibt es? Zwei Beispiele.",a:"Vertikale Darstellung, horizontale Darstellung, Säulenform."},
+    {q:"c) Welche Darstellungsform wurde gewählt?",a:"Vertikale Darstellung (von oben nach unten)."},
+    {q:"d) Welches Leitungssystem ist zu erkennen?",a:"Einliniensystem – jede Abteilung hat genau einen Vorgesetzten (den Präsidenten)."},
+    {q:"e) Zwei Vorteile gegenüber anderen Leitungssystemen?",a:"Eindeutige Kommunikationsstruktur, eindeutige Weisungsbeziehungen, einheitliche Auftragserteilung und -annahme."},
+    {q:"f) Welche Stellenarten sind aufgeführt?",a:"Linienstellen (Instanzen und Ausführungsstellen)."},
+    {q:"g) Welche Stellenarten fehlen?",a:"Stabsstellen."},
+    {q:"h) Welche Form der Arbeitsteilung?",a:"Artteilung – die Abteilungen haben unterschiedliche Aufgaben (Verwaltung, Ausbildung, Fortbildung, Weiterbildung)."}]},
+{w:2,le:9,id:"spanne73",t:"73 Beschäftigte: Hierarchieebenen",src:"Folie LE 9",x:"In einer Organisation arbeiten 73 Beschäftigte, auf der obersten Ebene ist 1 Person.",
+ p:[{q:"a) Wie viele Ebenen mindestens bei einer Leitungsspanne von höchstens 1:8?",a:"1 + 8 + 64 = 73 → <b>3 Ebenen</b>."},
+    {q:"b) Und bei 1:4?",a:"1 + 4 + 16 = 21, die übrigen 52 auf Ebene 4 → <b>4 Ebenen</b>."}]},
+{w:1,le:10,id:"hza",t:"Erstattungsanträge im HZA Nordstadt",src:"Klausur SoSe 2026, Teil 3 (= Zusatzaufgabe LE 10)",x:"A Post öffnen, sortieren, erfassen (7 min) · B formale Vollständigkeitsprüfung (6) · 70 % vollständig → C fachliche Prüfung (15); in 40 % davon D Rücksprache (5) · 30 % unvollständig → E Nachforderung (8); in 80 % davon kommen die Unterlagen → C, in 20 % Bescheid ohne C · F Bescheid erstellen und versenden (10) für alle.",
+ p:[{q:"a) Zeichne das Flussdiagramm mit Zeiten und Häufigkeiten.",a:FLOW},
+    {q:"b) Wie viele Varianten gibt es?",a:"<b>5</b>: A-B-C-F · A-B-C-D-F · A-B-E-C-F · A-B-E-C-D-F · A-B-E-F"},
+    {q:"Zusatz (Folie): mittlere Bearbeitungszeit?",a:TABHZA}]},
+{w:1,le:10,id:"sachgebiet",t:"Sachgebiet S: 20.000 Anträge",src:"Folie LE 10, Aufgabe 2 (eigene Lösung)",x:"A 15 min für alle. B 25 min bei 10 % der Anträge; C 10 min bei 50 % der Anträge in B. Alle anderen durchlaufen D, E und F mit je 15 min; bei 60 % der Anträge in F zusätzlich G mit 60 min. 20.000 Anträge im Jahr.",
+ p:[{q:"a) Varianten, relative Häufigkeiten und mittlere Bearbeitungszeit?",a:T(`Variante|Zeit|rel. H.|gewichtet
+A-B|40|0,05|2,00
+A-B-C|50|0,05|2,50
+A-D-E-F|60|0,36|21,60
+A-D-E-F-G|120|0,54|64,80
+Summe||1|90,90`)+"mBZ = <b>90,9 min</b>. Probe: 15 + 0,1 · 25 + 0,05 · 10 + 0,9 · 45 + 0,54 · 60 = 90,9 ✓"},
+    {q:"b) Arbeitsvolumen?",a:"20.000 · 90,9 = <b>1.818.000 min</b> = 30.300 Stunden."}]},
+{w:1,le:10,id:"fs33",t:"Reisekosten für Studierende",src:"Fallsammlung 3.3",x:"Öffnung 2 min, Prüfung 15 min. 80 % positiv → Bescheid 20 min + Unterschrift 2 min. 20 % → Detailprüfung 25 min; davon 70 % positiv → Bescheid 20 + Unterschrift 2; 30 % → Ablehnungsbescheid 30 min + Unterschrift 2 min. Gegen die Ablehnung legen 10 % Widerspruch ein → Widerspruchsprüfung und neuer Bescheid 75 min + Unterschrift 2 min.",
+ p:[{q:"a) Wie viele Varianten gibt es?",a:"<b>4</b>"},
+    {q:"b) mBZ je Variante, relative Häufigkeit, gewichtete mBZ und mBZ gesamt?",a:T(`Variante|Zeit|rel. H.|gewichtet
+Prüfung positiv|39|0,8|31,20
+Detailprüfung positiv|64|0,14|8,96
+Ablehnung|74|0,054|4,00
+Ablehnung + Widerspruch|151|0,006|0,91
+Summe||1|45,06`)+"mBZ ≈ <b>45,06 min</b>"}]},
+{w:1,le:15,id:"sens-sose25",t:"Dienstkleidung: Sensitivitätsanalyse",src:"Klausur SoSe 2025, Teil 2b",x:T(`Kriterium|Gewicht|WP I|WP II|WP III
+A|0,2|80|100|70
+B|0,3|90|30|100
+C|0,5|40|60|50
+Summe NWP||63|59|69`),
+ p:[{q:"Bei welcher Gewichtung von A und C hätten I und III die gleiche Summe der NWP? (B bleibt 0,3)",a:"A = x, C = 0,7 − x<br>I: 80x + 27 + 40(0,7 − x) = 40x + 55<br>III: 70x + 30 + 50(0,7 − x) = 20x + 65<br>40x + 55 = 20x + 65 → x = <b>0,5</b>, C = <b>0,2</b><br>Probe: beide 75 NWP."}]},
+{w:1,le:15,id:"fs210",t:"NWA mit Sensitivitätsanalyse",src:"Fallsammlung 2.10",x:"Max. 100 NWP. Gegeben sind <b>Nutzwertpunkte</b>:"+T(`Kriterium|Gewicht|Alt. 1|Alt. 2|Alt. 3
+X|0,2|16|12|20
+Y|0,3|30|18|12
+Z|0,5|30|40|35
+Gesamt|1,0|76|70|67`),
+ p:[{q:"a) Bei welchem Kriterium hat Alternative 1 die maximalen Wertpunkte?",a:"Bei Y: 30 ÷ 0,3 = <b>100 WP</b>."},
+    {q:"b) Bei welcher Gewichtung von X und Y hätten Alt. 2 und 3 gleich viele NWP? (Z bleibt 0,5)",a:"WP = NWP ÷ Gewicht: Alt. 2: X 60, Y 60, Z 80 · Alt. 3: X 100, Y 40, Z 70<br>X = x, Y = 0,5 − x<br>Alt. 2: 60x + 60(0,5 − x) + 40 = 70<br>Alt. 3: 100x + 40(0,5 − x) + 35 = 60x + 55<br>70 = 60x + 55 → x = <b>0,25</b>, Y = <b>0,25</b>"}]},
+{w:1,le:15,id:"sens-system",t:"Informationssystem A oder B",src:"Folie LE 15 (eigene Lösung)",x:"Wertpunktskala 0–100."+T(`Kriterium|Gewicht|WP A|WP B
+Aufdeckungswahrscheinlichkeit|x|70|90
+Bedienerfreundlichkeit|0,7 − x|90|60
+Systemstabilität|0,3|80|80`),
+ p:[{q:"Ab welchem Gewicht der Aufdeckungswahrscheinlichkeit erreicht B mindestens den Gesamtnutzwert von A?",a:"A: 70x + 90(0,7 − x) + 24 = 87 − 20x<br>B: 90x + 60(0,7 − x) + 24 = 66 + 30x<br>87 − 20x = 66 + 30x → x = <b>0,42</b> (Bedienerfreundlichkeit 0,28). Ab 0,42 ist B mindestens gleich gut."}]},
+{w:2,le:15,id:"sens-auto",t:"Traumauto: Sensitivitätsanalyse",src:"Folie LE 15 (eigene Lösung)",x:"Gewichte in %. GNW bisher (Leistung 10 %, Verbrauch 25 %): Auto 1 689, Auto 2 661."+T(`Kriterium|Gewicht %|WP 1|WP 2
+Leistung|x|5|8
+max. Geschwindigkeit|30|6|10
+Design|20|8|10
+Anschaffungskosten|15|7,6|3,4
+Verbrauch|35 − x|7,4|1,2`),
+ p:[{q:"Bei welcher Gewichtung von Leistung und Verbrauch kippt die Entscheidung?",a:"Auto 1: 5x + 180 + 160 + 114 + 7,4(35 − x) = 713 − 2,4x<br>Auto 2: 8x + 300 + 200 + 51 + 1,2(35 − x) = 593 + 6,8x<br>713 − 2,4x = 593 + 6,8x → x ≈ <b>13,04 %</b> (Verbrauch 21,96 %). Ab mehr als 13,04 % für die Leistung gewinnt Auto 2."}]},
+{w:1,le:3,id:"kennz-rueck",t:"Kennzahlen rückwärts rechnen",src:"Folie LE 15, Aufgabe 2 (eigene Lösung)",x:"Absatz = Produktion 8.000 ME, k<sub>v</sub> 12 €/ME, Wirtschaftlichkeit 1,6. Variable Kosten sind 80 % der Gesamtkosten. FK-Zinssatz 2 %, FK-Quote 20 %, EK-Rentabilität 10 %.",
+ p:[{q:"a) variable Kosten, b) Gesamtkosten, c) Fixkosten",a:"K<sub>v</sub> = 8.000 · 12 = <b>96.000 €</b><br>K = 96.000 ÷ 0,8 = <b>120.000 €</b><br>K<sub>f</sub> = 120.000 − 96.000 = <b>24.000 €</b>"},
+    {q:"d) Erlöse, e) Preis, f) Gewinn",a:"E = 1,6 · 120.000 = <b>192.000 €</b><br>p = 192.000 ÷ 8.000 = <b>24 €</b><br>G = 192.000 − 120.000 = <b>72.000 €</b>"},
+    {q:"g) EK, h) FK, i) GK, j) GK-Rentabilität",a:"EK = 72.000 ÷ 0,10 = <b>720.000 €</b><br>EK ist 80 % → GK = 720.000 ÷ 0,8 = <b>900.000 €</b>, FK = <b>180.000 €</b><br>GKR = (72.000 + 180.000 · 2 %) ÷ 900.000 = 75.600 ÷ 900.000 = <b>8,4 %</b>"},
+    {q:"k) Break-Even-Menge",a:"24.000 ÷ (24 − 12) = <b>2.000 ME</b>"}]}
 ];
-
-/* ---------- VERSTEHEN: Erklärung je Lerneinheit ----------
-   k = Kern in einem Satz, kl = so kommt es in der Klausur, h = Erklärung (HTML) */
-const LESSONS = {
-1:{k:"Wirtschaften heißt, mit knappen Mitteln planvoll Bedürfnisse zu befriedigen – Verwaltungen müssen das per Gesetz (§ 7 BHO).",
-kl:"Nur Kurzfragen mit wenigen Punkten (Fallsammlung 1.1). Nicht lange aufhalten – die Punkte liegen in LE 2–8.",
-h:`<h4>Wirtschaftlichkeitsprinzip</h4>
-<p>Es gibt zwei Ausprägungen – merke dir die Richtung:</p>
-<ul><li><b>Minimalprinzip</b>: Ziel steht fest, Mittel so gering wie möglich. <i>Der billigste von mehreren gleichwertigen Servern.</i></li>
-<li><b>Maximalprinzip</b>: Mittel stehen fest, Ziel so hoch wie möglich. <i>Mit 80 € Budget möglichst viel Mehl.</i></li></ul>
-<p>Beides gleichzeitig („Optimalprinzip“) geht logisch nicht. Verwaltungen arbeiten vor allem nach dem <b>Minimalprinzip</b>, weil der Wettbewerb fehlt – deshalb steht es im Gesetz: <b>§ 7 BHO</b> (Verfassungsrang über Art. 114 II GG).</p>
-<h4>Was ist ein Betrieb? (Gutenberg)</h4>
-<p>Drei Merkmale gelten für <b>jeden</b> Betrieb, egal in welchem Wirtschaftssystem (systemindifferent): <b>Kombination von Produktionsfaktoren</b>, <b>Wirtschaftlichkeitsprinzip</b>, <b>finanzielles Gleichgewicht</b> (Liquidität 1. Grades &gt; 1).</p>
-<p>Je nach System kommen Merkmale dazu: Unternehmen – Autonomie, Gewinnstreben, Privateigentum. Verwaltung – Organprinzip, Planerfüllung, Gemeineigentum.</p>
-<h4>Ziele</h4>
-<p><b>Sachziel</b> = was geleistet wird (Verwaltung: der gesetzliche Auftrag). <b>Formalziel</b> = wie gut (Gewinn, Wirtschaftlichkeit). Verwaltungen haben <b>Sachzieldominanz</b>.</p>
-<p>Zielbeziehungen: <b>komplementär</b> (fördern sich), <b>konkurrierend</b> (behindern sich), <b>indifferent</b> (egal füreinander).</p>`},
-2:{k:"Für jeden Geschäftsvorfall prüfst du drei Ebenen: Kasse/Bank, Geldvermögen und betrieblichen Werteverzehr.",
-kl:"Eine Tabelle mit ~10 Vorfällen – kam in 3 von 4 Klausuren. Sichere Punkte, wenn du das Prüfschema kannst.",
-h:`<h4>Die drei Ebenen</h4>
-<div class="scroll"><table class="t"><thead><tr><th>Ebene</th><th>Bestand</th><th>Plus / Minus</th></tr></thead><tbody>
-<tr><td>1</td><td>Liquide Mittel = Kasse + Bank</td><td>Einzahlung / Auszahlung</td></tr>
-<tr><td>2</td><td>Geldvermögen = LM + Forderungen − Verbindlichkeiten</td><td>Einnahme / Ausgabe</td></tr>
-<tr><td>3</td><td>betrieblicher Wertezuwachs (etwas erschaffen/verkauft) bzw. Werteverzehr (etwas verbraucht) der Periode</td><td>Leistung / Kosten</td></tr></tbody></table></div>
-<h4>Rezept: drei Fragen je Vorfall</h4>
-<ol><li><b>Ändert sich Kasse oder Bank?</b> → Einzahlung bzw. Auszahlung.</li>
-<li><b>Ändert sich LM + Forderungen − Verbindlichkeiten insgesamt?</b> → Einnahme bzw. Ausgabe. (Wenn Geld nur gegen eine Forderung/Schuld getauscht wird, ändert sich nichts.)</li>
-<li><b>Wird in dieser Periode für den Betriebszweck etwas verbraucht (→ Kosten) oder erschaffen/verkauft (→ Leistung)?</b> Nicht bei Spende, Strafe, Vorjahren, Anlagenverkauf.</li></ol>
-<h4>Fünf Musterfälle</h4>
-<div class="scroll"><table class="t"><thead><tr><th>Vorfall</th><th>Lösung</th></tr></thead><tbody>
-<tr><td>Rohstoffe auf Ziel gekauft</td><td>nur Ausgabe (Schuld ↑, noch nichts verbraucht)</td></tr>
-<tr><td>diese Rechnung später bezahlt</td><td>nur Auszahlung (Bank ↓, Schuld ↓)</td></tr>
-<tr><td>Darlehen aufgenommen</td><td>nur Einzahlung</td></tr>
-<tr><td>Barverkauf eigener Produkte</td><td>Einzahlung + Einnahme + Leistung</td></tr>
-<tr><td>Abschreibung / kalk. Unternehmerlohn</td><td>nur Kosten</td></tr></tbody></table></div>
-<p class="warn"><b>Fallen:</b> Miete/Versicherung für mehrere Monate → Kosten nur anteilig für diese Periode. Leere Felder in der Klausur entwerten (–).</p>`},
-3:{k:"Kennzahlen sind Formeln aus wenigen Grundgrößen – erst die Grundgrößen sauber herleiten, dann einsetzen.",
-kl:"Kennzahlen berechnen (WiSe 25/26, Fallsammlung) oder Kennzahlen zuordnen (SoSe 26); Kostenverläufe benennen (SoSe 25).",
-h:`<h4>Kostenverläufe – wie verhalten sich die Kosten, wenn die Menge steigt?</h4>
-<ul><li><b>fix</b>: bleiben gleich (Miete, Kfz-Steuer)</li>
-<li><b>proportional</b>: steigen im gleichen Maß (Benzin je km)</li>
-<li><b>degressiv</b>: steigen langsamer (Mengenrabatt, Lerneffekte)</li>
-<li><b>progressiv</b>: steigen schneller (Nachtschichtzuschläge, Engpass)</li>
-<li><b>regressiv</b>: sinken sogar (Heizkosten im vollen Hörsaal)</li>
-<li><b>sprungfix</b>: konstant, dann ein Sprung (zweiter Kopierer ab 1.000 Kopien)</li></ul>
-<h4>Rezept für Kennzahlen-Aufgaben</h4>
-<ol><li>Grundgrößen herleiten: <b>E = p · x</b>, <b>G = E − K</b>, <b>GK = EK + FK</b>, <b>FK-Zinsen = FK · Zinssatz</b>.</li>
-<li>Fehlende Größen aus Quoten zurückrechnen: EK-Quote 40 % und EK 20.000 → GK = 20.000 ÷ 0,4 = 50.000.</li>
-<li>Formel hinschreiben, einsetzen, Ergebnis mit Einheit oder % angeben.</li></ol>
-<h4>Mini-Beispiel</h4>
-<p>E = 44.500, K = 40.000, EK = 36.000, FK = 24.000 zu 15 %.<br>G = 4.500 · FK-Zinsen = 3.600 · EKR = 4.500 ÷ 36.000 = 12,5 % · GKR = (4.500 + 3.600) ÷ 60.000 = 13,5 %.</p>
-<p class="warn"><b>Fallen:</b> Produktivität = Mengen (Stück ÷ Stunden), Wirtschaftlichkeit = Euro (Erlöse ÷ Kosten). Bei der GKR die FK-Zinsen addieren. Effektivität braucht ein Soll.</p>`},
-4:{k:"Die KVR vergleicht die durchschnittlichen Kosten eines Jahres – die billigere Alternative gewinnt.",
-kl:"In fast jeder Klausur, meist als Tabelle mit zwei Alternativen, danach die kritische Menge (LE 5).",
-h:`<h4>Die Idee</h4>
-<p>Zwei Geräte leisten dasselbe. Welches kostet <b>pro Jahr im Durchschnitt</b> weniger? Dafür verteilst du den Kaufpreis über die Nutzungsdauer (Abschreibung) und rechnest ein, dass das Geld im Gerät gebunden ist (Zinsen).</p>
-<h4>Rezept in fünf Zeilen</h4>
-<ol><li><b>Anschaffungswert</b>: Preis + Nebenkosten (Transport, Makler) − Nachlässe (Rabatt, Skonto).</li>
-<li><b>Abschreibung</b> = (AW − RW) ÷ ND</li>
-<li><b>Zinsen</b> = (AW + RW) ÷ 2 · i → zusammen = Kapitalkosten</li>
-<li>+ <b>sonstige Fixkosten</b> (Wartung, Versicherung, Miete, Leasingrate) = Fixkosten</li>
-<li>+ <b>variable Kosten</b> (je Stück × Menge) = <b>Gesamtkosten</b> → die kleinere gewinnt, Empfehlung als Satz.</li></ol>
-<h4>Mini-Beispiel (Kaffeeautomat A, Klausur SoSe 26)</h4>
-<p>AW 4.000, RW 500, ND 5, i = 8 %, Wartung 400, 0,16 € × 18.000 Tassen.<br>Abschreibung 700 · Zinsen 4.500 ÷ 2 · 0,08 = 180 · Fix 1.280 · variabel 2.880 · <b>Gesamt 4.160</b>.</p>
-<p class="warn"><b>Fallen:</b> Zinsen mit <b>plus</b> Restwert. Leasing/Miete: keine Abschreibung, keine Zinsen – nur die Rate als Fixkosten. Monatswerte × 12. Steigende Wartung → Durchschnitt.</p>`},
-5:{k:"Kritische Menge: ab wann die zweite Alternative billiger wird. Break-Even: ab wann Gewinn entsteht.",
-kl:"Fast immer als Teil b) nach der KVR („Ab welcher Menge …?“); Break-Even in WiSe 25/26 und Fallsammlung.",
-h:`<h4>Kritische Menge – Rezept</h4>
-<ol><li>Für jede Alternative die Kostenfunktion <b>K = K<sub>f</sub> + k<sub>v</sub> · x</b> aufstellen. K<sub>f</sub> = Fixkosten aus der KVR, k<sub>v</sub> = variable Kosten je Einheit.</li>
-<li>Gleichsetzen und nach x auflösen.</li>
-<li>Satz dazu: Unterhalb ist die Alternative mit den <b>niedrigeren Fixkosten</b> günstiger, oberhalb die mit den <b>niedrigeren variablen Kosten</b>.</li></ol>
-<p><b>Beispiel Kaffee:</b> 1.280 + 0,16x = 1.900 + 0,12x → 620 = 0,04x → <b>x = 15.500 Tassen</b>.</p>
-<p>Hat eine Alternative niedrigere Fix- <b>und</b> niedrigere variable Kosten, gibt es keinen Schnittpunkt – sie ist immer besser.</p>
-<h4>Break-Even – Rezept</h4>
-<p>Erlöse = Kosten: <b>p · x = K<sub>f</sub> + k<sub>v</sub> · x</b> → <b>x = K<sub>f</sub> ÷ (p − k<sub>v</sub>)</b>. Der Nenner p − k<sub>v</sub> ist der Deckungsbeitrag je Stück.</p>
-<p><b>Beispiel:</b> K<sub>f</sub> 1.000.000, p 250, k<sub>v</sub> 200 → 1.000.000 ÷ 50 = <b>20.000 Stück</b>.</p>
-<p class="warn"><b>Fallen:</b> Einheiten angleichen (800 € je 1.000 km = 0,80 €/km; Quartal × 4). Bei drei Alternativen jedes Paar einzeln.</p>`},
-6:{k:"Jede Alternative bekommt pro Kriterium Punkte, gewichtet und addiert – die höchste Summe gewinnt, wenn kein K.O. greift.",
-kl:"In 3 von 4 Klausuren: Tabelle ausrechnen oder Lücken füllen, dazu Kurzfragen (K.O., andere Skala, Kostenwirksamkeit).",
-h:`<h4>Die Idee</h4>
-<p>Nicht alles lässt sich in Euro ausdrücken (Sicherheit, Design). Die Nutzwertanalyse übersetzt alles in <b>Punkte</b> und gewichtet nach Wichtigkeit.</p>
-<h4>Rezept</h4>
-<ol><li><b>Wertpunkte</b> je Kriterium: entweder gegeben oder mit der Formel<br>WP = WP<sub>min</sub> + (WP<sub>max</sub> − WP<sub>min</sub>) ÷ (BW − SW) · (KA − SW)</li>
-<li><b>Nutzwertpunkte</b> = WP × Gewicht</li>
-<li>Summe je Alternative = Gesamtnutzwert</li>
-<li><b>K.O. prüfen</b>: schlechter als der schlechteste erlaubte Wert → raus, egal wie viele Punkte.</li>
-<li>Empfehlung: höchster Gesamtnutzwert.</li></ol>
-<h4>Mini-Beispiel</h4>
-<p>Kosten: schlechtester Wert 4.900 €, bester 2.800 €, Skala 0–100. Anlage kostet 3.080 €:<br>100 ÷ (2.800 − 4.900) · (3.080 − 4.900) = 100 ÷ (−2.100) · (−1.820) = <b>86,67</b>.</p>
-<h4>Kostenwirksamkeitsindex</h4>
-<p>Kosten ÷ Nutzwert → <b>kleinster</b> Wert gewinnt (Euro je Punkt). Sinnlos, wenn die Kosten schon Kriterium der NWA sind.</p>
-<p class="warn"><b>Fallen:</b> Bei „weniger ist besser“ ist BW kleiner als SW – einfach einsetzen. Skala 0–10 statt 0–100 ändert die Reihenfolge nicht. Lücken rückwärts: Gewicht = NWP ÷ WP.</p>`},
-7:{k:"Geld heute ist mehr wert als Geld später – deshalb zinst du alle Zahlungen auf heute ab und addierst sie.",
-kl:"In jeder Klausur eine KW-Tabelle oder ein Barwertvergleich (Ratenkauf), oft mit „Wie hoch müsste … sein?“.",
-h:`<h4>Die Idee</h4>
-<p>100 € in einem Jahr sind bei 5 % heute nur 100 ÷ 1,05 = 95,24 € wert. Die Kapitalwertmethode rechnet jede Zahlung so auf <b>heute</b> um (Barwert) und addiert alles. Ist die Summe positiv, bringt die Investition mehr als der Kalkulationszins.</p>
-<h4>Rezept: die KW-Tabelle</h4>
-<ol><li>Spalten: t · Einzahlungen · Auszahlungen · Rückfluss R = E − A · AZF · Barwert</li>
-<li>t = 0: Anschaffung (nicht abzinsen, AZF = 1). Restwert als Einzahlung im letzten Jahr.</li>
-<li>AZF = 1 ÷ (1 + i)<sup>t</sup>, auf 4 Stellen runden.</li>
-<li>Barwert = R × AZF, alle Barwerte addieren = <b>Kapitalwert</b>.</li>
-<li>KW &gt; 0 → vorteilhaft; bei mehreren: höchster KW (auch wenn alle negativ sind).</li></ol>
-<h4>Mini-Beispiel</h4>
-<p>−1.000 heute, +600 in t1, +600 in t2, i = 10 %:<br>600 · 0,9091 + 600 · 0,8264 = 545,46 + 495,84 → KW = <b>+41,30</b> → lohnt sich.</p>
-<h4>Rückwärtsrechnen</h4>
-<p>„Wie hoch müsste der Restwert sein, damit KW = 0?“ → fehlender Barwert = −KW, dann ÷ AZF des Jahres.</p>
-<p class="warn"><b>Fallen:</b> Nur echte Zahlungen – keine Abschreibung, keine kalkulatorische Miete. Einsparungen zählen als Einzahlung. Ratenkauf: Barwert aller Raten mit Sofortzahlung vergleichen.</p>`},
-8:{k:"Nur Zahlungen zählen, die sich durch die Entscheidung ändern; IZF = der Zins, bei dem der KW genau 0 ist.",
-kl:"Relevante Rückflüsse bestimmen (WiSe 25/26, Fallsammlung), IZF berechnen (SoSe 26 Whisky), Amortisation (Fallsammlung).",
-h:`<h4>Entscheidungsrelevante Zahlungen – Rezept</h4>
-<p>Gehe jede Angabe durch und frage: <b>„Ändert sich diese Zahlung, wenn ich investiere?“</b></p>
-<ul><li><b>Nein</b>, schon bezahlt oder beauftragt (Studie, Markttest) → <i>Sunk Costs</i>, weglassen.</li>
-<li><b>Nein</b>, fällt sowieso an (vorhandener Mitarbeiter ohne Zusatzgehalt, allgemeine Verwaltung) → weglassen.</li>
-<li><b>Ja</b> → in die Tabelle: Kaufpreis, Erlöse, variable Auszahlungen, Abbau durch Fremdfirma, Verkauf der Altmaschine.</li></ul>
-<p>Absatz nie über der <b>Kapazität</b> (Nachfrage 700, Kapazität 600 → 600). Jede weggelassene Angabe mit einem Wort begründen.</p>
-<h4>Amortisationsdauer</h4>
-<p>In der KW-Tabelle die Barwerte <b>aufsummieren</b>. Das erste Jahr, in dem die Summe ≥ 0 ist, ist die Amortisationsdauer – nur ganze Jahre.</p>
-<h4>Interner Zinsfuß</h4>
-<p>Der Zins, bei dem KW = 0. Investieren, wenn IZF &gt; Kalkulationszins.</p>
-<ul><li><b>Nur zwei Zahlungen</b> (heute und in n Jahren): IZF = (R<sub>n</sub> ÷ A<sub>0</sub>)<sup>1/n</sup> − 1. Whisky: (2.500 ÷ 1.250)<sup>1/3</sup> − 1 = <b>25,99 %</b> &gt; 8 % → kaufen.</li>
-<li><b>Zwei Jahre mit Rückflüssen</b>: durch −A<sub>0</sub> teilen, dann p,q-Formel. −50.000 / 35.000 / 30.000 → q² − 0,7q − 0,6 = 0 → q = 1,2 → <b>20 %</b>.</li></ul>
-<p class="warn"><b>Falle:</b> Bei der p,q-Formel die negative Lösung verwerfen.</p>`}
-};
-
-</script>
-<script>
-{
-const $=id=>document.getElementById(id);
-const de=(n,d=2)=>Number(n).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
-const di=n=>Math.round(n).toLocaleString("de-DE");
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const r4=x=>Math.round(x*1e4)/1e4,r2=x=>Math.round(x*100)/100;
-const PN={3:'Pflicht',2:'Wichtig',1:'Basis'};
-C.forEach((c,i)=>c.id='b'+c[0]+'-'+i);
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let st=LS.get('kfbwl',{parts:PARTS.map(p=>p[0]),prio:2,shuf:true,hide:false,known:[]});
-const known=new Set(st.known);
-const save=()=>{st.known=[...known];LS.set('kfbwl',st)};
-
-// Tabs
-document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
- window.scrollTo(0,0)}));
-
-// ---------- Karten ----------
-let deck=[],pos=0;
-function drawChips(){
- $('bis').innerHTML='<span class="small" style="align-self:center">Schnell: bis</span>'+PARTS.map(p=>`<button class="chip" data-b="${p[0]}">LE ${p[0]}</button>`).join('');
- $('parts').innerHTML='<button class="chip" data-a="all">Alle</button><button class="chip" data-a="none">Keine</button>'+PARTS.map(p=>`<button class="chip ${st.parts.includes(p[0])?'on':''}" data-p="${p[0]}">${p[1]}</button>`).join('');
- $('prio').innerHTML=[[3,'Nur Pflicht'],[2,'Pflicht + Wichtig'],[1,'Alles']].map(p=>`<button class="chip ${st.prio===p[0]?'on':''}" data-r="${p[0]}">${p[1]}</button>`).join('');
- const s=st.parts.slice().sort((a,b)=>a-b),contig=s.length&&s[0]===1&&s.every((x,i)=>x===i+1);
- $('psum').textContent=s.length===PARTS.length?'Lerneinheiten: alle (antippen zum Auswählen)':!s.length?'Lerneinheiten: keine':contig?`Lerneinheiten: bis LE ${s[s.length-1]}`:`Lerneinheiten: LE ${s.join(', ')}`;
- $('t-shuf').classList.toggle('on',st.shuf);$('t-known').classList.toggle('on',st.hide);$('t-f').classList.toggle('on',!!st.fonly);
-}
-function build(){
- deck=C.filter(c=>st.parts.includes(c[0])&&c[1]>=st.prio&&!(st.hide&&known.has(c.id))&&(!st.fonly||c[4]==='F'));
- if(st.shuf)deck=shuf(deck);
- pos=0;show();
-}
-function stats(){
- const all=C.filter(c=>st.parts.includes(c[0])&&c[1]>=st.prio&&(!st.fonly||c[4]==='F')),k=all.filter(c=>known.has(c.id)).length;
- $('pbar').style.width=(all.length?k/all.length*100:0)+'%';
- $('ptxt').textContent=`${k} von ${all.length} Karten sitzen`;
- $('cnt').textContent=deck.length?`Karte ${Math.min(pos+1,deck.length)} / ${deck.length}`:'';
-}
-function show(){
- const el=$('card');el.classList.remove('flip');
- if(!deck.length){el.innerHTML='<div class="q">Keine Karten in dieser Auswahl.</div><div class="hint">Wähle Lerneinheiten aus oder blende gewusste Karten wieder ein.</div>';stats();return}
- if(pos>=deck.length){el.innerHTML='<div class="q">Stapel durch!</div><div class="a" style="display:block">Tippe auf „Nochmal“, um neu zu mischen, oder wähle andere Lerneinheiten.</div>';stats();return}
- const c=deck[pos],pl=PARTS.find(p=>p[0]===c[0])[1];
- el.innerHTML=`<div class="tag"><span class="tg">${pl}</span><span class="tg p${c[1]}">${PN[c[1]]}</span>${c[4]==='F'?'<span class="tg fk">F Formel</span>':''}${known.has(c.id)?'<span class="tg">sitzt</span>':''}</div><div class="q">${c[2]}</div><div class="a">${c[3]}</div><div class="hint">Tippen zum Umdrehen</div>`;
- stats();
-}
-$('card').addEventListener('click',()=>$('card').classList.toggle('flip'));
-$('card').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('card').classList.toggle('flip')}});
-$('b-ok').addEventListener('click',()=>{if(pos<deck.length){known.add(deck[pos].id);save();pos++;show()}});
-$('b-again').addEventListener('click',()=>{if(pos>=deck.length){build();return}const c=deck.splice(pos,1)[0];known.delete(c.id);save();deck.push(c);show()});
-$('b-prev').addEventListener('click',()=>{if(pos>0){pos--;show()}});
-$('b-reset').addEventListener('click',()=>{known.clear();save();build()});
-$('bis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.b;st.parts=PARTS.map(p=>p[0]).filter(x=>x<=n);save();drawChips();build()});
-$('parts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.a==='all')st.parts=PARTS.map(p=>p[0]);else if(b.dataset.a==='none')st.parts=[];
- else{const p=+b.dataset.p;st.parts=st.parts.includes(p)?st.parts.filter(x=>x!==p):[...st.parts,p]}
- save();drawChips();build()});
-$('prio').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.prio=+b.dataset.r;save();drawChips();build()});
-$('t-shuf').addEventListener('click',()=>{st.shuf=!st.shuf;save();drawChips();build()});
-$('t-known').addEventListener('click',()=>{st.hide=!st.hide;save();drawChips();build()});
-$('t-f').addEventListener('click',()=>{st.fonly=!st.fonly;save();drawChips();build()});
-
-// ---------- Plan ----------
-const FREQ=[['Kostenvergleich / Kapitalkosten',4],['Kritische Menge',2],['Kapitalwert, Barwert, interner Zinsfuß',3],['Nutzwertanalyse (+ Kostenwirksamkeit)',3],['Wertkategorien (Tabelle oder Definition)',3],['Kennzahlen berechnen oder zuordnen',2],['Entscheidungsrelevante Zahlungen',1],['Break-Even-Menge',1],['Kostenverläufe',1],['Liquide Mittel / Geldvermögen',1],['ab LE 13: Entscheidungsregeln',4],['ab LE 14: Cäsar-Verschlüsselung',2]];
-$('freq').innerHTML=FREQ.map(r=>`<div class="meter"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]*25}%"></i></div><span class="n">${r[1]}/4</span></div>`).join('');
-$('lessons').innerHTML=PARTS.map(p=>{const L=LESSONS[p[0]];return L?`<details class="dd"><summary>${p[1]}</summary><div class="in"><p class="kern">${L.k}</p><p class="small"><b>In der Klausur:</b> ${L.kl}</p><div class="lesson">${L.h}</div></div></details>`:''}).join('');
-const CS=FAELLE.filter(f=>f.w===1);
-$('cases').innerHTML=CS.map(f=>`<details class="dd"><summary>LE ${f.le} · ${f.t}<br><span class="small" style="font-weight:400">${f.src}</span></summary><div class="in"><p>${f.x}</p>${f.p.map(q=>`<p><b>${q.q}</b></p><details class="sol"><summary>Lösung zeigen</summary>${q.a}</details>`).join('')}</div></details>`).join('');
-
-// ---------- Rechentrainer ----------
-/* ---------- RECHENTRAINER ---------- */
 const fp=(l,ans,tol,u)=>({l,ans,tol,u});
 const kwRows=(R,i)=>{let s=0,cum=[];const rows=R.map((x,t)=>{const f=r4(Math.pow(1+i,-t)),b=r2(x*f);s=r2(s+b);cum.push(s);return {t,x,f,b,c:s}});return {rows,kw:s}};
 const kwTab=(rows,c)=>T("t|R<sub>t</sub>|AZF|Barwert"+(c?"|kum. BW":"")+"\n"+rows.map(r=>`${r.t}|${de(r.x)}|${de(r.f,4)}|${de(r.b)}`+(c?`|${de(r.c)}`:"")).join("\n"));
@@ -994,7 +699,44 @@ const GEN=[
  const p=R1/A0,c=R2/A0,qq=p/2+Math.sqrt(p*p/4+c);
  return {h:`Rückflüsse: t0 −${di(A0)}, t1 ${di(R1)}, t2 ${di(R2)}.`,
  f:[fp("Interner Zinsfuß (%)",(qq-1)*100,0.03)],
- s:`−${di(A0)}q² + ${di(R1)}q + ${di(R2)} = 0 | ÷(−${di(A0)})<br>q² − ${de(p,4)}q − ${de(c,4)} = 0<br>q = ${de(p/2,4)} + √(${de(p/2,4)}² + ${de(c,4)}) = ${de(qq,4)} (negative Lösung verwerfen)<br>IZF = <b>${de((qq-1)*100)} %</b>`}}}
+ s:`−${di(A0)}q² + ${di(R1)}q + ${di(R2)} = 0 | ÷(−${di(A0)})<br>q² − ${de(p,4)}q − ${de(c,4)} = 0<br>q = ${de(p/2,4)} + √(${de(p/2,4)}² + ${de(c,4)}) = ${de(qq,4)} (negative Lösung verwerfen)<br>IZF = <b>${de((qq-1)*100)} %</b>`}}},
+{w:2,le:9,id:"ebenen",t:"Leitungsspanne: Hierarchieebenen",g(){
+ const s=pick([3,4,5,6,8,10]),N=rnd(15,500);let L=0,sum=0;const rows=[];
+ while(sum<N){const n=Math.min(Math.pow(s,L),N-sum);sum+=n;L++;rows.push(`${L}|${di(n)}|${di(sum)}`)}
+ return {h:`In einer Behörde arbeiten ${di(N)} Beschäftigte. Die Leitungsspanne darf höchstens 1:${s} sein, auf der obersten Ebene ist 1 Person. Wie viele Hierarchieebenen ergeben sich mindestens?`,
+ f:[fp("Hierarchieebenen",L,0)],
+ s:`Ebenen auffüllen: jede Ebene hat höchstens ${s}-mal so viele Stellen wie die darüber.`+T("Ebene|Beschäftigte|Gesamt\n"+rows.join("\n"))+`→ <b>${L} Ebenen</b>`}}},
+{w:1,le:10,id:"mbz",t:"Flussdiagramm: Varianten & mBZ",g(){
+ const N=pick([5000,8000,10000,12000,15000,20000]);let t,V,txt,step;
+ if(Math.random()<.5){
+  t={A:rnd(3,10),B:rnd(3,10),C:rnd(8,25),D:rnd(3,15),E:rnd(5,15),F:rnd(5,15)};
+  const a=pick([60,70,75,80]),b=pick([20,30,40,50]),c=pick([60,70,80,90]),A=a/100,B=b/100,Cc=c/100;
+  V=[["A-B-C-F",A*(1-B)],["A-B-C-D-F",A*B],["A-B-E-C-F",(1-A)*Cc*(1-B)],["A-B-E-C-D-F",(1-A)*Cc*B],["A-B-E-F",(1-A)*(1-Cc)]];
+  txt=`Anträge werden erfasst (A, ${t.A} min) und formal geprüft (B, ${t.B} min). ${a} % sind vollständig und gehen direkt in die fachliche Prüfung (C, ${t.C} min). Bei ${b} % der fachlich geprüften Fälle ist eine Rücksprache nötig (D, ${t.D} min). Die übrigen ${100-a} % bekommen eine Nachforderung (E, ${t.E} min); in ${c} % davon kommen die Unterlagen, dann folgt ebenfalls die fachliche Prüfung C, der Rest wird ohne C beschieden. Am Ende bekommt jeder Antrag einen Bescheid (F, ${t.F} min).`;
+  step=`Probe über die Schritte: C machen ${de(A+(1-A)*Cc,4)}, D macht ${de((A+(1-A)*Cc)*B,4)}, E macht ${de(1-A,4)} der Fälle.`;
+ }else{
+  t={A:rnd(5,15),B:rnd(15,30),C:rnd(5,15),D:rnd(5,20),E:rnd(5,20),F:rnd(5,20),G:rnd(20,60)};
+  const a=pick([10,20,25,30]),b=pick([40,50,60]),c=pick([30,40,50,60]),A=a/100,B=b/100,Cc=c/100;
+  V=[["A-B",A*(1-B)],["A-B-C",A*B],["A-D-E-F",(1-A)*(1-Cc)],["A-D-E-F-G",(1-A)*Cc]];
+  txt=`Jeder Vorgang wird gesichtet und registriert (A, ${t.A} min). ${a} % sind Anfragen und werden geklärt (B, ${t.B} min); bei ${b} % davon folgt eine Weitergabe an eine andere Behörde (C, ${t.C} min). Alle anderen Vorgänge durchlaufen D, E und F (${t.D}, ${t.E} und ${t.F} min). Bei ${c} % der Fälle in F ist zusätzlich G nötig (${t.G} min).`;
+  step=`Probe über die Schritte: B macht ${de(A,2)}, C macht ${de(A*B,4)}, D–F machen ${de(1-A,2)}, G macht ${de((1-A)*Cc,4)} der Fälle.`;
+ }
+ const R=V.map(v=>{const z=v[0].split("-").reduce((s,k)=>s+t[k],0);return {n:v[0],z,p:v[1],g:z*v[1]}});
+ const m=R.reduce((s,r)=>s+r.g,0);
+ return {h:`${txt}<br>Pro Jahr fallen ${di(N)} Vorgänge an.`,
+ f:[fp("Anzahl Varianten",R.length,0),fp("mittlere Bearbeitungszeit (min)",m,0.02),fp("Arbeitsvolumen (Stunden)",m*N/60,1)],
+ s:T("Variante|Zeit (min)|rel. Häufigkeit|gewichtet\n"+R.map(r=>`${r.n}|${r.z}|${de(r.p,4)}|${de(r.g)}`).join("\n")+`\nSumme||${de(R.reduce((s,r)=>s+r.p,0),4)}|${de(m)}`)+`${R.length} Varianten, mBZ = <b>${de(m)} min</b><br>${step}<br>Arbeitsvolumen = ${di(N)} · ${de(m)} = ${di(m*N)} min = <b>${de(m*N/60)} h</b>`}}},
+{w:1,le:15,id:"sens",t:"Sensitivitätsanalyse (NWA)",g(){
+ let A,B,w3,R,x,w1,k,d,ok=false;
+ while(!ok){w3=pick([.2,.3,.4,.5]);R=r2(1-w3);A=[0,0,0].map(()=>rnd(1,10)*10);B=[0,0,0].map(()=>rnd(1,10)*10);
+  k=(A[0]-A[1])-(B[0]-B[1]);d=(A[1]-B[1])*R+(A[2]-B[2])*w3;
+  if(k){x=-d/k;const ws=[];for(let v=.1;v<R-.05;v+=.05)ws.push(r2(v));w1=pick(ws);ok=x>.03&&x<R-.03&&Math.abs(x-w1)>.04}}
+ const g=(P,v)=>P[0]*v+P[1]*(R-v)+P[2]*w3,nwp=Math.random()<.5,W=[w1,r2(R-w1),w3];
+ const cell=(P,i)=>nwp?de(P[i]*W[i],P[i]*W[i]%1?2:0):P[i];
+ const tab=T(`Kriterium|Gewicht|${nwp?"NWP":"WP"} A|${nwp?"NWP":"WP"} B\nK1|${de(W[0])}|${cell(A,0)}|${cell(B,0)}\nK2|${de(W[1])}|${cell(A,1)}|${cell(B,1)}\nK3|${de(W[2])}|${cell(A,2)}|${cell(B,2)}`);
+ return {h:tab+`${nwp?"In der Tabelle stehen Nutzwertpunkte (Wertpunktskala 0–100). ":""}Bei welchem Gewicht von K1 haben A und B den gleichen Gesamtnutzwert, wenn K2 entsprechend angepasst wird und K3 bei ${de(w3,1)} bleibt? (4 Nachkommastellen)`,
+ f:[fp("Gewicht K1",x,0.0006),fp("Gewicht K2",R-x,0.0006)],
+ s:`${nwp?`Zuerst WP = NWP ÷ Gewicht: A ${A.join(" / ")}, B ${B.join(" / ")}.<br>`:""}K1 = x, K2 = ${de(R)} − x, K3 = ${de(w3,1)}<br>A: ${A[0]}x + ${A[1]}(${de(R)} − x) + ${A[2]} · ${de(w3,1)} = ${de(A[0]-A[1],0)}x + ${de(A[1]*R+A[2]*w3)}<br>B: ${B[0]}x + ${B[1]}(${de(R)} − x) + ${B[2]} · ${de(w3,1)} = ${de(B[0]-B[1],0)}x + ${de(B[1]*R+B[2]*w3)}<br>Gleichsetzen: ${de(k,0)}x = ${de(-d)} → x = <b>${de(x,4)}</b>, K2 = <b>${de(R-x,4)}</b><br>Probe: GNW A = GNW B = ${de(g(A,x))}<br>Bisher (K1 = ${de(w1)}): A ${de(g(A,w1))}, B ${de(g(B,w1))} → ${g(A,w1)>g(B,w1)?"A":"B"} vorn. Ab K1 = ${de(x,4)} kippt die Entscheidung.`}}}
 ];
 
 const WKG={w:1,le:2,id:"wkt",t:"Wertkategorien-Tabelle",g(){
@@ -1002,32 +744,387 @@ const WKG={w:1,le:2,id:"wkt",t:"Wertkategorien-Tabelle",g(){
  return {h:`<span class="small">${w.src}</span><br>${w.t}<br><span class="small">Betrag in jede zutreffende Spalte, sonst leer lassen (= entwertet).</span>`,
  f:WK_COLS.map((c,i)=>({l:c,ans:w.v[i],tol:.5,z:1})),
  s:`${w.v.some(x=>x>0)?WK_COLS.map((c,i)=>w.v[i]>0?`${c}: <b>${di(w.v[i])} €</b>`:"").filter(Boolean).join("<br>"):"Alle Felder entwerten."}${w.e?"<br>"+w.e:""}`}}};
-const ALLG=[WKG].concat(GEN);
-const num=s=>{s=String(s).trim().replace(/\s|€|%/g,'').replace('−','-');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return parseFloat(s)};
-$('gen').innerHTML=PARTS.filter(p=>ALLG.some(g=>g.le===p[0])).map(p=>`<optgroup label="${p[1]}">${ALLG.filter(g=>g.le===p[0]).map(g=>`<option value="${g.id}">${g.w===1?'★ ':''}${g.t}</option>`).join('')}</optgroup>`).join('');
-$('gen').value=LS.get('kfbwlgen','kvr');if(!$('gen').value)$('gen').value='kvr';
-let cur=null,tries=0,hits=0;
-function newTask(){
- const g=ALLG.find(x=>x.id===$('gen').value)||ALLG[0];LS.set('kfbwlgen',g.id);
- cur=g.g();
- $('task').innerHTML=`<div class="tx">${cur.h}</div>`+cur.f.map((x,i)=>`<div class="fld" id="fl${i}"><label for="in${i}">${x.l}</label><input id="in${i}" inputmode="decimal" autocomplete="off"><div class="res"></div></div>`).join('')+`<div class="steps" id="steps">${cur.s}</div>`;
- $('score').textContent='';
-}
-function check(show){
- let ok=0;
- cur.f.forEach((x,i)=>{const fl=$('fl'+i),inp=$('in'+i),res=fl.querySelector('.res');
-  let n=num(inp.value);if(isNaN(n)&&x.z&&inp.value.trim()==='')n=0;if(x.z&&/^[-–—]$/.test(inp.value.trim()))n=0;
-  const good=!isNaN(n)&&Math.abs(n-x.ans)<=x.tol;
-  res.textContent=good?'Richtig':(show||inp.value!==''||x.z?'Richtig wäre: '+(x.z&&!x.ans?'leer (entwerten)':de(x.ans,Math.abs(x.ans)<1&&x.ans%1?4:2)):'');
-  fl.classList.toggle('ok',good);fl.classList.toggle('no',!good&&(show||inp.value!==''||x.z));if(good)ok++});
- return ok;
-}
-$('b-check').addEventListener('click',()=>{const ok=check(false);tries+=cur.f.length;hits+=ok;$('score').textContent=`${ok} von ${cur.f.length} richtig · Sitzung: ${hits}/${tries}`});
-$('b-sol').addEventListener('click',()=>{check(true);$('steps').classList.add('on')});
-$('b-new').addEventListener('click',newTask);
-$('gen').addEventListener('change',newTask);
+FAELLE.push(
+{w:1,le:13,id:"fks",t:"FKS: Schwerpunktprüfung im Baugewerbe",src:"Klausur SoSe 2026, Teil 2",x:"Aufgedeckter Schaden in Tsd. €. Ein moderates Aufstocken (B) kostet zusätzlich 30.000 €, eine starke Schwerpunktverlagerung (C) 70.000 €."+T(`Alternative|U₁ hoch|U₂ mittel|U₃ gering
+A Status quo|40|35|15
+B Aufstocken|100|75|35
+C Verlagerung|170|97|60`),
+ p:[{q:"a) Maximax-Regel?",a:"A 40 · B 100 − 30 = 70 · C 170 − 70 = <b>100</b> → <b>C</b>"},
+    {q:"b) Minimax-Regel?",a:"A <b>15</b> · B 35 − 30 = 5 · C 60 − 70 = −10 → <b>A</b>"},
+    {q:"c) Laplace-Regel?",a:"A 90 ÷ 3 = 30 · B 210 ÷ 3 − 30 = <b>40</b> · C 327 ÷ 3 − 70 = 39 → <b>B</b>"}]},
+{w:1,le:13,id:"methodik",t:"Methodik A, B oder C",src:"Klausur WiSe 2025/26, Teil 5",x:"Zugewinn an entdeckter Schadenssumme:"+T(`Zustand|A|B|C
+Z1|620.000|510.000|580.000
+Z2|490.000|560.000|500.000`),
+ p:[{q:"a) Laplace-Regel?",a:"A 555.000 · B 535.000 · C 540.000 → <b>A</b>"},
+    {q:"b) Bayes mit Z1 40 %, Z2 60 %?",a:"A 0,4 · 620.000 + 0,6 · 490.000 = <b>542.000</b> · B 540.000 · C 532.000 → <b>A</b>"},
+    {q:"c) Nettoinformationswert, wenn die Software 500.000 € kostet?",a:"542.000 − 500.000 = <b>42.000 €</b> (Bruttowert − Kosten)"}]},
+{w:1,le:13,id:"schoko",t:"Schoko-AG: Bayes und µ-σ",src:"Reiterstaffel-Klausur, Teil 5",x:"Gewinne je Umweltzustand, Wahrscheinlichkeiten 25 % / 40 % / 25 % / 10 %:"+T(`Alt.|U1|U2|U3|U4
+1|6.000|6.000|6.000|6.000
+2|8.000|8.000|16.000|4.000
+3|−2.000|−1.000|11.000|20.000`),
+ p:[{q:"a) Bayes-Regel?",a:"µ1 = 6.000 · µ2 = 2.000 + 3.200 + 4.000 + 400 = <b>9.600</b> · µ3 = 3.850 → <b>Alternative 2</b>"},
+    {q:"b) µ-σ-Regel mit p = 0,4?",a:"σ1 = 0<br>σ2 = √(1.600² · 0,25 + 1.600² · 0,4 + 6.400² · 0,25 + 5.600² · 0,1) = √15.040.000 = 3.878,14<br>σ3 = √56.827.500 = 7.538,40<br>P1 = 6.000 · P2 = 9.600 − 0,4 · 3.878,14 = <b>8.048,74</b> · P3 = 834,64 → <b>Alternative 2</b>"}]},
+{w:1,le:13,id:"projekt",t:"Projekt A1 oder A2 (Kosten!)",src:"Klausur SoSe 2025, Teil 6",x:"Kosten in Mio. € – hier ist <b>niedrig gut</b>.",
+ p:[{q:"a) A2 kostet 2,6 (Z1) und 1,2 (Z2), A1 kostet 1,8 in Z2. Bei welchen Kosten von A1 in Z1 sind beide nach Laplace gleich?",a:"A2: (2,6 + 1,2) ÷ 2 = 1,9 → (x + 1,8) ÷ 2 = 1,9 → <b>x = 2</b>"},
+    {q:"b) A1: 1,6 / 1,8 / 1,5 · A2: 2,6 / 1,2 / 3,2. Minimax?",a:"Schlechtester Wert = höchste Kosten: A1 <b>1,8</b>, A2 3,2 → <b>A1</b>"},
+    {q:"c) Maximax?",a:"Bester Wert = niedrigste Kosten: A1 1,5, A2 <b>1,2</b> → <b>A2</b>"}]},
+{w:1,le:14,id:"caesar-zoll",t:"„ZOLL“ verschlüsseln",src:"Klausur WiSe 2025/26, Teil 5d",x:"Cäsar mit k = 6.",p:[{q:"Welche Buchstabenfolge ergibt sich?",a:"Z → F, O → U, L → R, L → R = <b>FURR</b>"}]},
+{w:1,le:14,id:"caesar-reiter",t:"Die verschlüsselte Botschaft",src:"Reiterstaffel-Klausur, Teil 6",x:"",
+ p:[{q:"a) „Eodx“ entschlüsseln, Schlüssel aus 2k = 6.",a:"k = 3, jeden Buchstaben 3 zurück: <b>BLAU</b> → in der blauen Tasche."},
+    {q:"b) „Nein“ verschlüsseln, Schlüssel aus 15 ÷ k = 3.",a:"k = 5, jeden Buchstaben 5 vor: <b>Sjns</b>"}]},
+{w:1,le:11,id:"corona",t:"Corona-Kontaktgruppe: Personalbedarf",src:"Fallsammlung 3.1",x:"10.000 Kontakte im Jahr. A 12 min für alle. B 25 min bei 10 %; C 10 min bei 50 % der Fälle in B. Alle anderen: D, E, F je 15 min; bei 60 % davon zusätzlich G 60 min. 41-Stunden-Woche an 5 Tagen, 30 Tage Urlaub, 15 Feiertage, 1 Krankentag pro Monat, 15 Tage Sonderurlaub. Zuschlag 10 %.",
+ p:[{q:"a) Personalbedarf (auf halbe Stellen)?",a:"mBZ = 12 + 0,1 · 25 + 0,05 · 10 + 0,9 · 45 + 0,54 · 60 = 87,9 min → Arbeitsvolumen 879.000 min<br>Arbeitstage = 365 − 104 − 15 − 12 − 45 = 189<br>Minuten je Tag = 41 ÷ 5 · 60 = 492 → NAZ = 92.988 min<br>PersB = 879.000 ÷ 92.988 · 1,1 = 10,3981 → <b>10,5 Stellen</b>"},
+    {q:"b) Auslastung bei 9 Beschäftigten?",a:"10,3981 ÷ 9 = <b>115,53 %</b>"}]},
+{w:1,le:12,id:"npm-mc",t:"Drei Multiple-Choice-Fragen",src:"Reiterstaffel-Klausur, Teil 4",x:"Richtige Antwort wählen und in einem Satz begründen.",
+ p:[{q:"(1) Zentrale Merkmale des Bürokratiemodells nach Max Weber?",a:"<b>c)</b> Klare Trennung von privaten und beruflichen Interessen, hierarchische Struktur mit fest definierten Zuständigkeiten. Feste Regeln und Hierarchien sollen Willkür vermeiden."},
+    {q:"(2) Inputsteuerung vs. Outputsteuerung?",a:"<b>b)</b> Inputsteuerung regelt die Ressourcen, die in den Prozess fließen. Outputsteuerung überwacht und steuert die Ergebnisse."},
+    {q:"(3) „Dezentrale Bündelung von Aufgaben- und Ressourcenverantwortung“?",a:"<b>b)</b> Aufgaben und Ressourcen gehen auf eigenständige Bereiche über, die für Durchführung und Mitteleinsatz zugleich verantwortlich sind."}]}
+);
 
-drawChips();build();newTask();
+const AB="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const csr=(w,k)=>[...w].map(ch=>{const u=ch.toUpperCase(),i=AB.indexOf(u);if(i<0)return ch;const c=AB[(i+k+260)%26];return ch===u?c:c.toLowerCase()}).join("");
+GEN.push(
+{w:1,le:13,id:"regeln",t:"Entscheidungsregeln (Laplace, Maximax, Minimax, Bayes)",g(){
+ let V,p,cost,res,ok=false;const n=pick([2,3,3,4]),m=3;
+ while(!ok){cost=Math.random()<.3;V=[0,1,2].map(()=>Array.from({length:n},()=>rnd(cost?10:2,cost?60:80)*(cost?10:1000)));
+  p=pick({2:[[.4,.6],[.3,.7],[.6,.4],[.25,.75]],3:[[.2,.5,.3],[.25,.5,.25],[.3,.3,.4],[.5,.3,.2]],4:[[.25,.4,.25,.1],[.1,.3,.4,.2],[.25,.25,.25,.25],[.3,.2,.4,.1]]}[n]);
+  const better=(a,b)=>cost?a<b:a>b,best=a=>a.reduce((x,y)=>better(y,x)?y:x),worst=a=>a.reduce((x,y)=>better(y,x)?x:y);
+  const lap=V.map(r=>r.reduce((s,x)=>s+x,0)/n),mx=V.map(best),mn=V.map(worst),bay=V.map(r=>r.reduce((s,x,j)=>s+x*p[j],0));
+  const arg=a=>{const b=best(a);return a.filter(x=>x===b).length===1?a.indexOf(b)+1:0};
+  res={lap,mx,mn,bay,r:[arg(lap),arg(mx),arg(mn),arg(bay)]};ok=res.r.every(x=>x>0)}
+ const H="Alt.|"+Array.from({length:n},(_,j)=>`Z${j+1} (${de(p[j]*100,0)} %)`).join("|");
+ const nm=["Laplace","Maximax","Minimax","Bayes"],vals=[res.lap,res.mx,res.mn,res.bay];
+ return {h:`${cost?"<b>Kosten</b> in € – niedrig ist gut.":"<b>Gewinne</b> in € – hoch ist gut."}`+T(H+"\n"+V.map((r,i)=>`${i+1}|`+r.map(di).join("|")).join("\n"))+"Welche Alternative (Nummer) wählst du nach der jeweiligen Regel? Die Wahrscheinlichkeiten gelten nur für Bayes.",
+ f:nm.map((x,i)=>fp(x+": Alternative Nr.",res.r[i],0)).concat([fp("Bayes: Erwartungswert der gewählten",res.bay[res.r[3]-1],0.5)]),
+ s:nm.map((x,i)=>`<b>${x}</b>${i===1?` (${cost?"niedrigste Kosten":"höchster Wert"} je Alt.)`:i===2?` (${cost?"höchste Kosten":"niedrigster Wert"} je Alt.)`:""}: `+vals[i].map((v,k)=>`${k+1}: ${de(v,v%1?2:0)}`).join(" · ")+` → <b>${res.r[i]}</b>`).join("<br>")}}},
+{w:2,le:13,id:"musigma",t:"µ-σ-Regel",g(){
+ const p=pick([[.25,.5,.25],[.2,.5,.3],[.3,.4,.3],[.4,.4,.2],[.5,.3,.2]]),pf=pick([.2,.4,.5,.6,1]);
+ const V=[0,1,2].map(()=>[0,1,2].map(()=>rnd(-2,20)*1000));
+ const mu=V.map(r=>r.reduce((s,x,j)=>s+x*p[j],0)),sg=V.map((r,i)=>Math.sqrt(r.reduce((s,x,j)=>s+(x-mu[i])**2*p[j],0))),P=mu.map((m,i)=>m-pf*sg[i]);
+ const b=P.indexOf(Math.max(...P))+1;
+ return {h:"Gewinne in €."+T(`Alt.|Z1 (${p[0]*100} %)|Z2 (${p[1]*100} %)|Z3 (${p[2]*100} %)\n`+V.map((r,i)=>`${i+1}|${r.map(di).join("|")}`).join("\n"))+`Präferenzfaktor p = ${de(pf,1)}. Berechne P = µ − p · σ (2 Nachkommastellen).`,
+ f:[0,1,2].map(i=>fp(`P Alternative ${i+1}`,P[i],0.02)).concat([fp("gewählte Alternative Nr.",b,0)]),
+ s:[0,1,2].map(i=>`Alt. ${i+1}: µ = ${de(mu[i])} · σ = √(${V[i].map((x,j)=>`(${di(x)} − ${de(mu[i])})² · ${de(p[j],2)}`).join(" + ")}) = ${de(sg[i])} · P = ${de(mu[i])} − ${de(pf,1)} · ${de(sg[i])} = <b>${de(P[i])}</b>`).join("<br>")+`<br>→ <b>Alternative ${b}</b> (höchstes P)`}}},
+{w:1,le:14,id:"caesar",t:"Cäsar-Verschlüsselung",g(){
+ const W=["ZOLL","BLAU","NEIN","KASSE","HAFEN","ZUGRIFF","GELB","FAHNDUNG","AKTE","PRUEFUNG","WAFFE","SCHMUGGEL"],w=pick(W),k=rnd(1,12),enc=Math.random()<.5;
+ const eq=pick([`k = ${k}`,`2k = ${2*k}`,`${k*3} ÷ k = 3`,`k + 4 = ${k+4}`]);
+ const out=enc?csr(w,k):w,inp=enc?w:csr(w,k);
+ return {h:`${enc?"Verschlüssele":"Entschlüssele"} „<b>${inp}</b>“ mit der Cäsar-Verschlüsselung. Schlüssel: ${eq}.<br><span class="small">A0 B1 C2 D3 E4 F5 G6 H7 I8 J9 K10 L11 M12 N13 O14 P15 Q16 R17 S18 T19 U20 V21 W22 X23 Y24 Z25</span>`,
+ f:[fp("Schlüssel k",k,0),{l:"Ergebnis",txt:out}],
+ s:`k = ${k}. ${enc?"Jeder Buchstabe "+k+" Stellen vor":"Jeder Buchstabe "+k+" Stellen zurück"}:<br>`+[...inp].map((c,i)=>`${c} → ${out[i]}`).join(" · ")+`<br>= <b>${out}</b>`}}},
+{w:1,le:11,id:"persb",t:"Personalbedarf",g(){
+ let r;do{
+  const N=rnd(4,30)*1000,mbz=rnd(150,900)/10,ft=rnd(9,15),ur=pick([30,30,32,38]),kr=pick([0,6,10,12]),wh=pick([40,41,41]),z=pick([0,5,7,10,12]);
+  const at=365-104-ft-ur-kr,mt=wh/5*60,naz=at*mt,av=N*mbz,pb=av*(1+z/100)/naz;r={N,mbz,ft,ur,kr,wh,z,at,mt,naz,av,pb,rd:Math.ceil(pb*2)/2}
+ }while((r.pb*2)%1<0.55);
+ return {h:`${di(r.N)} Fälle im Jahr, mittlere Bearbeitungszeit ${de(r.mbz,1)} min. ${r.wh}-Stunden-Woche an 5 Tagen, ${r.ft} Feiertage, ${r.ur} Tage Urlaub, ${r.kr} Krankentage. ${r.z?`Zuschlag für Verteilzeiten ${r.z} %.`:"Kein Zuschlag."} Rechne mit 104 Wochenendtagen.`,
+ f:[fp("Arbeitsvolumen (min)",r.av,1),fp("Arbeitstage",r.at,0),fp("NAZ (min pro Jahr)",r.naz,1),fp("Personalbedarf (4 Stellen)",r.pb,0.0006),fp("auf halbe Stellen gerundet",r.rd,0)],
+ s:`Arbeitsvolumen = ${di(r.N)} · ${de(r.mbz,1)} = <b>${di(r.av)} min</b><br>Arbeitstage = 365 − 104 − ${r.ft} − ${r.ur} − ${r.kr} = <b>${r.at}</b><br>Minuten je Tag = ${r.wh} ÷ 5 · 60 = ${de(r.mt,0)} → NAZ = ${r.at} · ${de(r.mt,0)} = <b>${di(r.naz)} min</b><br>PersB = ${di(r.av)} · ${de(1+r.z/100)} ÷ ${di(r.naz)} = <b>${de(r.pb,4)}</b> → <b>${de(r.rd,1)} Stellen</b>`}}}
+);
+
+/* ---------- THEMEN nach Wichtigkeit ----------
+   st: 1 = muss sitzen, 2 = Extrapunkte, 3 = nur kurz lesen
+   merk: das Einzige, was auswendig sitzen muss (auch die Abfrage-Karten) */
+const TOPICS=[
+{id:"regeln",st:1,t:"Entscheidungsregeln",le:"LE 13",fq:4,min:40,
+ kern:"Eine Tabelle mit Alternativen und Umweltzuständen. Je nach Regel schaust du dir andere Zahlen an und wählst die beste Alternative.",
+ kl:"In <b>allen 4 Klausuren</b>, meist 3 Regeln nacheinander (FKS, Methodik A/B/C, Schoko-AG, Projekt A1/A2). Leichte Punkte, wenn du die 5 Regeln kennst.",
+ merk:[["Minimax-Regel?","Pessimist: Von jeder Alternative nur den <b>schlechtesten</b> Wert nehmen. Davon die Alternative mit dem <b>besten</b> schlechtesten Wert wählen."],
+  ["Maximax-Regel?","Optimist: Von jeder Alternative nur den <b>besten</b> Wert nehmen. Davon die Alternative mit dem besten Wert wählen."],
+  ["Laplace-Regel?","Alle Umweltzustände gleich wahrscheinlich: <b>Durchschnitt</b> je Alternative, der beste gewinnt."],
+  ["Bayes-Regel?","Wahrscheinlichkeiten sind bekannt: <b>Erwartungswert</b> µ = Σ Wert · Wahrscheinlichkeit, der höchste gewinnt."],
+  ["µ-σ-Regel?","σ = √(Σ (Wert − µ)² · Wahrscheinlichkeit)<br>Präferenzwert <b>P = µ − p · σ</b>, der höchste P gewinnt (p = Präferenzfaktor).","F"],
+  ["Ungewissheit, Risiko, Sicherheit – welche Regeln?","<b>Ungewissheit</b> (keine Wahrscheinlichkeiten): Minimax, Maximax, Laplace<br><b>Risiko</b> (Wahrscheinlichkeiten bekannt): Bayes, µ-σ<br><b>Sicherheit</b>: keine Regel nötig"]],
+ rezept:`<ol><li>Gibt es <b>Zusatzkosten</b> je Alternative? Zuerst von allen Werten der Alternative abziehen.</li>
+<li>Sind es <b>Gewinne</b> (hoch = gut) oder <b>Kosten</b> (niedrig = gut)? Das entscheidet, was „bester“ und „schlechtester“ Wert ist.</li>
+<li>Regel anwenden, für jede Alternative den relevanten Wert hinschreiben.</li>
+<li>Satz: „Nach der …-Regel wird Alternative … gewählt.“</li></ol>`,
+ bsp:`<p class="small">Klausur SoSe 2026, FKS (aufgedeckter Schaden in Tsd. €, Zusatzkosten B 30, C 70):</p>`+T(`Alternative|U₁|U₂|U₃|nach Kosten
+A|40|35|15|40 / 35 / 15
+B|100|75|35|70 / 45 / 5
+C|170|97|60|100 / 27 / −10`)+`<p>Maximax: A 40, B 70, <b>C 100</b> → C.<br>Minimax: <b>A 15</b>, B 5, C −10 → A.<br>Laplace: A 30, <b>B 40</b>, C 39 → B.</p>`,
+ fehler:`Bei <b>Kosten</b> ist der schlechteste Wert der <b>höchste</b>. Minimax heißt dann: höchste Kosten je Alternative, davon die kleinsten (SoSe 2025: A1 1,8 vs. A2 3,2 → A1).`,
+ gens:["regeln","musigma"],cases:["fks","methodik","schoko","projekt"]},
+
+{id:"kvr",st:1,t:"Kostenvergleich + kritische Menge",le:"LE 4–5",fq:4,min:60,
+ kern:"Welche Alternative kostet pro Jahr weniger? Und ab welcher Menge dreht sich das?",
+ kl:"In <b>allen 4 Klausuren</b> (Kaffeeautomat, KVR mit Skonto, Reiterstaffel, Kapitalkosten bei CarUpGrader). Fast immer gefolgt von der kritischen Menge.",
+ merk:[["Kalkulatorische Abschreibung?","<span class=\"fr\"><span>AW − RW</span><span>ND</span></span>","F"],
+  ["Kalkulatorische Zinsen?","<span class=\"fr\"><span>AW <b>+</b> RW</span><span>2</span></span> · i &nbsp; (Restwert <b>plus</b>!)","F"],
+  ["Aufbau der KVR-Tabelle?","Abschreibung + Zinsen (= Kapitalkosten)<br>+ sonstige Fixkosten (Wartung, Miete …)<br>= Fixkosten<br>+ variable Kosten (k<sub>v</sub> · Menge)<br>= <b>Gesamtkosten</b> → die kleineren gewinnen"],
+  ["Kritische Menge?","Beide Kostenfunktionen gleichsetzen:<br>K<sub>f1</sub> + k<sub>v1</sub> · x = K<sub>f2</sub> + k<sub>v2</sub> · x → nach x auflösen.<br>Darunter gewinnt die mit weniger Fixkosten, darüber die mit weniger variablen Kosten.","F"],
+  ["Anschaffungswert mit Rabatt und Skonto?","Listenpreis − Rabatt = Zwischenwert, davon − Skonto, + Nebenkosten (Transport, Montage)."]],
+ rezept:`<ol><li><b>Anschaffungswert</b> bestimmen (Rabatt, Skonto abziehen, Nebenkosten dazu).</li>
+<li>Je Alternative: Abschreibung, Zinsen, sonstige Fixkosten, variable Kosten → Gesamtkosten.</li>
+<li>Empfehlung als Satz: „Alternative … ist günstiger.“</li>
+<li>Kritische Menge: Fixkosten und k<sub>v</sub> aus der Tabelle nehmen, gleichsetzen, auflösen.</li></ol>`,
+ bsp:`<p class="small">Kaffeeautomat A, Klausur SoSe 2026: AW 4.000, RW 500, ND 5, i 8 %, Wartung 400, 0,16 € × 18.000 Tassen.</p><p>Abschreibung 3.500 ÷ 5 = 700 · Zinsen 4.500 ÷ 2 · 0,08 = 180 · Fix 1.280 · variabel 2.880 · <b>gesamt 4.160 €</b><br>Kritische Menge mit B (Fix 1.900, 0,12 €): 1.280 + 0,16x = 1.900 + 0,12x → <b>x = 15.500 Tassen</b></p>`,
+ fehler:`Zinsen mit <b>plus</b> Restwert. Leasing oder Miete: keine Abschreibung und keine Zinsen, nur die Rate. Monatswerte mal 12.`,
+ gens:["kvr","krit","aw"],cases:["kaffee","kvr-sose25","reiter"]},
+
+{id:"nwa",st:1,t:"Nutzwertanalyse + Kostenwirksamkeit",le:"LE 6",fq:3,min:45,
+ kern:"Jede Alternative bekommt pro Kriterium Punkte. Punkte mal Gewicht, alles addieren, die höchste Summe gewinnt.",
+ kl:"In <b>3 von 4 Klausuren</b>: Tabelle ausrechnen oder Lücken füllen, dazu Kostenwirksamkeit oder eine Kurzfrage (Vor- und Nachteil).",
+ merk:[["Wertpunkte mit der Formel?","WP = <span class=\"fr\"><span>WP<sub>max</sub></span><span>BW − SW</span></span> · (KA − SW) &nbsp;(Skala ab 0)<br>BW = bester Wert, SW = schlechtester Wert, KA = Ausprägung","F"],
+  ["Nutzwertpunkte und Gesamtnutzwert?","NWP = WP · Gewicht<br>Gesamtnutzwert = Summe der NWP → <b>höchster</b> gewinnt","F"],
+  ["Kostenwirksamkeitsindex?","<span class=\"fr\"><span>Kosten</span><span>Gesamtnutzwert</span></span> = € je Punkt → <b>kleinster</b> gewinnt","F"],
+  ["Vor- und Nachteil der NWA?","Vorteil: auch <b>nicht in Geld messbare</b> Kriterien (Design, Sicherheit).<br>Nachteil: <b>subjektiv</b> (Gewichte und Punkte sind Ermessen)."]],
+ rezept:`<ol><li>Wertpunkte: gegeben oder mit der Formel (auch bei „weniger ist besser“ einfach einsetzen).</li>
+<li>NWP = WP · Gewicht, je Alternative aufsummieren.</li>
+<li>K.O.-Kriterium verletzt? Dann fällt die Alternative raus.</li>
+<li>Empfehlung: höchster Gesamtnutzwert. Bei Kostenwirksamkeit: Kosten ÷ Nutzwert, kleinster Wert.</li>
+<li>Lücken rückwärts: Gewicht = NWP ÷ WP, WP = NWP ÷ Gewicht.</li></ol>`,
+ bsp:`<p class="small">Reinigungsfirma, Reiterstaffel-Klausur:</p><p>R: 8 · 0,4 + 7 · 0,4 + 3 · 0,2 = <b>6,6</b> · H: 9 · 0,4 + 5 · 0,4 + 4 · 0,2 = <b>6,4</b> → nach NWA R.<br>Kostenwirksamkeit: R 1.800 ÷ 6,6 = 272,73 €/P · H 1.200 ÷ 6,4 = <b>187,50 €/P</b> → wirtschaftlicher ist H.</p>`,
+ fehler:`Beim Kostenwirksamkeitsindex gewinnt der <b>kleinste</b> Wert. Wertpunkt-Formel: Klammer (KA − SW), nicht (KA − BW).`,
+ gens:["wp","gnw"],cases:["funk","dienstkleidung","reinigung"]},
+
+{id:"kw",st:1,t:"Kapitalwert + Barwert",le:"LE 7–8",fq:3,min:60,
+ kern:"Alle Zahlungen auf heute abzinsen und addieren. Ist die Summe positiv, lohnt sich die Investition.",
+ kl:"In <b>3 von 4 Klausuren</b>: KW-Tabelle (KI-Werkstatt), Barwertvergleich Ratenkauf (Huber) oder interner Zinsfuß mit zwei Zahlungen (Whisky).",
+ merk:[["Abzinsungsfaktor?","AZF = <span class=\"fr\"><span>1</span><span>(1 + i)<sup>t</sup></span></span> → auf <b>4 Stellen</b> runden","F"],
+  ["Barwert und Kapitalwert?","Rückfluss = Einzahlungen − Auszahlungen<br>Barwert = Rückfluss · AZF<br>Kapitalwert = Summe aller Barwerte (t = 0 mit AZF 1)","F"],
+  ["Wann lohnt sich die Investition?","KW &gt; 0. Bei mehreren Alternativen: der <b>höchste</b> KW."],
+  ["Interner Zinsfuß bei nur zwei Zahlungen?","i = <span class=\"fr\"><span>R<sub>n</sub></span><span>A<sub>0</sub></span></span><sup>1/n</sup> − 1 → lohnt, wenn IZF &gt; Kalkulationszins<br>Whisky: (2.500 ÷ 1.250)<sup>1/3</sup> − 1 = 25,99 %","F"],
+  ["„Wie hoch müsste … sein, damit KW = 0?“","Fehlender Betrag in Jahr t = −KW ÷ AZF<sub>t</sub>. Bei t = 0 einfach den KW abziehen.","F"]],
+ rezept:`<ol><li>Tabelle: t · Einzahlungen · Auszahlungen · Rückfluss · AZF · Barwert.</li>
+<li>t = 0: Anschaffung (negativ, AZF 1). Restwert als Einzahlung im <b>letzten</b> Jahr.</li>
+<li>AZF je Jahr (4 Stellen), Barwerte ausrechnen, aufsummieren.</li>
+<li>Satz: „KW = … &gt; 0, die Investition lohnt sich.“</li>
+<li>Ratenkauf: Barwert aller Raten mit dem Sofortbetrag vergleichen, kleinerer Barwert gewinnt.</li></ol>`,
+ bsp:`<p class="small">Huber, Klausur SoSe 2025: 18.200 € sofort mit 15 % Nachlass oder 5 Raten zu 3.640 €, i = 6 %.</p><p>Sofort: 18.200 · 0,85 = <b>15.470 €</b><br>Raten: 3.640 · (0,9434 + 0,8900 + 0,8396 + 0,7921 + 0,7473) = <b>15.333,13 €</b> → Raten sind günstiger.</p>`,
+ fehler:`Keine Abschreibung und keine kalkulatorischen Kosten in die Tabelle, nur echte Zahlungen. Einsparungen zählen als Einzahlung.`,
+ gens:["azf","kw","izf1"],cases:["ki","huber","whisky"]},
+
+{id:"wk",st:1,t:"Wertkategorien",le:"LE 2",fq:3,min:45,
+ kern:"Für jeden Geschäftsvorfall drei Fragen: Fließt Bargeld? Ändert sich das Geldvermögen? Wird etwas für den Betrieb verbraucht oder geschaffen?",
+ kl:"In <b>3 von 4 Klausuren</b>: Tabelle mit ~10 Vorfällen (Café Sonnenplatz, SoSe 2025) oder liquide Mittel und Geldvermögen nach drei Vorfällen (CarUpGrader). Beträge eintragen, leere Felder mit „–“ entwerten.",
+ merk:[["Frage 1: Ein- oder Auszahlung?","Ändert sich <b>Kasse oder Bank</b>? Geld rein → Einzahlung, Geld raus → Auszahlung."],
+  ["Frage 2: Einnahme oder Ausgabe?","Ändert sich das <b>Geldvermögen</b> = Kasse + Bank + Forderungen − Verbindlichkeiten?<br>Kauf auf Ziel → nur Ausgabe. Bezahlung dieser Rechnung → nur Auszahlung.","F"],
+  ["Frage 3: Kosten oder Leistung?","<b>Kosten</b>: Wird in dieser Periode etwas <b>für den Betrieb verbraucht</b>? (Löhne, Zinsen, Strom, Abschreibung)<br><b>Leistung</b>: Hat der Betrieb sein <b>Kerngeschäft</b> verkauft oder hergestellt? Altes Auto verkaufen ist keine Leistung."],
+  ["Was ist immer nur Kosten?","Alles <b>Kalkulatorische</b> (Unternehmerlohn, EK-Zinsen) und die <b>Abschreibung</b>. Es fließt kein Geld."],
+  ["Was ist nie Kosten?","Spende, Strafe, Kredit tilgen, Rechnung aus dem Vorjahr, Material, das noch im Lager liegt."]],
+ rezept:`<ol><li>Frage 1: Kasse/Bank? → Ein-/Auszahlung.</li>
+<li>Frage 2: Geldvermögen? → Einnahme/Ausgabe.</li>
+<li>Frage 3: Verbrauch für den Betrieb in <b>dieser</b> Periode? → Kosten. Kerngeschäft verkauft? → Leistung.</li>
+<li>In jede zutreffende Spalte den <b>Betrag</b>, sonst „–“.</li></ol>`,
+ bsp:T(`Vorfall|Lösung
+Rohstoffe auf Ziel gekauft|nur Ausgabe
+Diese Rechnung später bezahlt|nur Auszahlung
+Darlehen aufgenommen / getilgt|nur Einzahlung / nur Auszahlung
+Barverkauf eigener Produkte|Einzahlung + Einnahme + Leistung
+Löhne überwiesen|Auszahlung + Ausgabe + Kosten
+Abschreibung, kalk. Zinsen|nur Kosten
+Miete April + Mai im April bezahlt|Az + Ag voll, Kosten nur die Hälfte
+Geld von Kasse auf Bank|alles entwerten`),
+ fehler:`Kosten vergessen, wenn Geld fließt (Löhne, Zinsen). Und bei Mehrmonats-Zahlungen in der Spalte Kosten nur den Anteil dieser Periode eintragen.`,
+ gens:["wkt","gv"],cases:[]},
+
+{id:"caesar",st:2,t:"Cäsar-Verschlüsselung",le:"LE 14",fq:2,min:10,
+ kern:"Jeden Buchstaben um k Stellen im Alphabet verschieben. Am Ende geht es wieder von vorne los.",
+ kl:"In <b>2 von 4 Klausuren</b>, z. B. „ZOLL“ mit k = 6 → „FURR“ oder „Eodx“ entschlüsseln mit 2k = 6. Die leichtesten Punkte der ganzen Klausur.",
+ merk:[["Cäsar verschlüsseln und entschlüsseln?","Verschlüsseln: <b>k nach vorne</b> (c = m + k)<br>Entschlüsseln: <b>k zurück</b> (m = c − k)<br>Nach Z geht es mit A weiter (mod 26).","F"],
+  ["Alphabet mit Nummern?","A0 B1 C2 D3 E4 F5 G6 H7 I8 J9 K10 L11 M12<br>N13 O14 P15 Q16 R17 S18 T19 U20 V21 W22 X23 Y24 Z25"]],
+ rezept:`<ol><li>k bestimmen (steht oft als Gleichung da: 2k = 6 → k = 3; 15 ÷ k = 3 → k = 5).</li>
+<li>Alphabet oben auf den Zettel schreiben.</li>
+<li>Jeden Buchstaben k Stellen weiter (verschlüsseln) oder zurück (entschlüsseln).</li></ol>`,
+ bsp:`<p>„ZOLL“ mit k = 6: Z → F, O → U, L → R, L → R = <b>FURR</b>.<br>„Eodx“ mit k = 3 entschlüsseln: E → B, o → l, d → a, x → u = <b>BLAU</b>.</p>`,
+ fehler:`Richtung verwechseln: Entschlüsseln heißt zurückzählen.`,
+ gens:["caesar"],cases:["caesar-zoll","caesar-reiter"]},
+
+{id:"kennz",st:2,t:"Kennzahlen + Break-Even",le:"LE 3, 5",fq:2,min:40,
+ kern:"Ein paar Formeln aus wenigen Grundgrößen (Erlöse, Kosten, Gewinn, Kapital). Erst Grundgrößen bestimmen, dann einsetzen.",
+ kl:"In <b>2 von 4 Klausuren</b>: Kennzahlen ausrechnen (CarUpGrader) oder 12 Aussagen zuordnen (SoSe 2026).",
+ merk:[["Wirtschaftlichkeit, Produktivität, Effektivität?","Wirtschaftlichkeit = Erlöse ÷ Kosten (Euro)<br>Produktivität = Output ÷ Input (Mengen, z. B. Stück je Stunde)<br>Effektivität = Ist ÷ Soll (Zielerreichung)","F"],
+  ["Die drei Rentabilitäten?","EK-Rentabilität = G ÷ EK<br>GK-Rentabilität = (G + <b>FK-Zinsen</b>) ÷ GK<br>Umsatzrentabilität = G ÷ E","F"],
+  ["Break-Even-Menge?","x = <span class=\"fr\"><span>K<sub>f</sub></span><span>p − k<sub>v</sub></span></span> (Erlöse = Kosten, Gewinn 0)","F"],
+  ["Liquidität 1. Grades?","Liquide Mittel ÷ kurzfristige Verbindlichkeiten","F"]],
+ rezept:`<ol><li>Grundgrößen: E = p · x, G = E − K, GK = EK + FK, FK-Zinsen = FK · Zinssatz.</li>
+<li>Formel hinschreiben, einsetzen, mit Einheit oder % angeben.</li>
+<li>Zuordnen: Euro geteilt durch Euro → Wirtschaftlichkeit/Rentabilität; Stück je Stunde → Produktivität; Ist ÷ Soll → Effektivität.</li></ol>`,
+ bsp:`<p>E 44.500, K 40.000, EK 36.000, FK 24.000 zu 15 %:<br>G = 4.500 · EKR = 4.500 ÷ 36.000 = <b>12,5 %</b> · GKR = (4.500 + 3.600) ÷ 60.000 = <b>13,5 %</b></p>`,
+ fehler:`Bei der GK-Rentabilität die FK-Zinsen vergessen.`,
+ gens:["kennz","be"],cases:["carup","kennz-zuord"]},
+
+{id:"fluss",st:2,t:"Flussdiagramm, mBZ, Personalbedarf",le:"LE 10–11",fq:1,min:50,
+ kern:"Einen Ablauf als Diagramm zeichnen, die Wege zählen, die mittlere Bearbeitungszeit ausrechnen und daraus den Personalbedarf.",
+ kl:"In der <b>letzten Klausur</b> (SoSe 2026, Erstattungsanträge HZA): Flussdiagramm + Varianten. Fallsammlung 3.1–3.3 zusätzlich mit mBZ und Personalbedarf. Gut möglich, dass es wieder drankommt.",
+ merk:[["Symbole im Flussdiagramm?","Oval = Start/Ende · Rechteck = Tätigkeit · Raute = Entscheidung (ja/nein) · Pfeil = Ablauf. Ja nach unten, Nein zur Seite. Zeiten an die Rechtecke, % an die Pfeile."],
+  ["Varianten und relative Häufigkeit?","Jeder Weg von Start bis Ende = eine Variante.<br>Häufigkeit = alle % entlang des Weges <b>multiplizieren</b>. Summe = 1.","F"],
+  ["Mittlere Bearbeitungszeit (mBZ)?","mBZ = Σ (Zeit der Variante · Häufigkeit)<br>Arbeitsvolumen = Fallzahl · mBZ","F"],
+  ["Personalbedarf?","Arbeitstage = 365 − Wochenenden − Feiertage − Urlaub − Krankheit<br>NAZ = Arbeitstage · Minuten je Tag<br>PersB = <span class=\"fr\"><span>Arbeitsvolumen · (1 + Zuschlag)</span><span>NAZ</span></span> → auf halbe Stellen runden","F"]],
+ rezept:`<ol><li>Text Satz für Satz in Kästchen übersetzen, Rauten bei jeder %-Angabe.</li>
+<li>Alle Wege abfahren → Varianten aufschreiben (A-B-C-F …).</li>
+<li>Je Variante: Zeit (Summe), Häufigkeit (Produkt), gewichtete Zeit.</li>
+<li>Summe der gewichteten Zeiten = mBZ. Mal Fallzahl = Arbeitsvolumen.</li>
+<li>Personalbedarf = Arbeitsvolumen · Zuschlag ÷ Jahresarbeitsminuten (NAZ).</li></ol>`,
+ bsp:`<p class="small">Klausur SoSe 2026, Erstattungsanträge (A 7 · B 6 · C 15 · D 5 · E 8 · F 10 min):</p>`+FLOW+TABHZA,
+ fehler:`Bei 41 Std./Woche sind es 8,2 Std. = 492 Min. je Tag. Wochenenden = 104 Tage.`,
+ gens:["mbz","persb"],cases:["hza","fs33","corona"]},
+
+{id:"relev",st:2,t:"Entscheidungsrelevante Zahlungen",le:"LE 8",fq:1,min:25,
+ kern:"Bei jeder Angabe fragen: Ändert sich diese Zahlung, wenn ich investiere? Nur dann kommt sie in die Tabelle.",
+ kl:"In <b>1 von 4 Klausuren</b> (CleanWave), dazu Fallsammlung 2.7. Jede weggelassene Angabe kurz begründen.",
+ merk:[["Was ist NICHT entscheidungsrelevant?","<b>Sunk Costs</b>: schon bezahlt oder beauftragt (Studie, Markttest)<br>Fällt sowieso an: vorhandener Mitarbeiter ohne Zusatzgehalt, allgemeine Verwaltung<br>Keine Zahlung: Abschreibung"],
+  ["Nachfrage 700, Kapazität 600?","Ansetzen: <b>600</b>. Nie mehr verkaufen als produziert werden kann."]],
+ rezept:`<ol><li>Jede Angabe einzeln: Ändert sich die Zahlung durch die Entscheidung?</li>
+<li>Ja → in die Zeile des richtigen Jahres. Nein → weglassen, Grund in ein Wort.</li>
+<li>Menge = Minimum aus Nachfrage und Kapazität.</li></ol>`,
+ bsp:`<p>Markttest vor einem Jahr bezahlt → <b>Sunk Costs</b>, weglassen. Neue Mitarbeiter 10.000 €/Monat → 120.000 € pro Jahr, relevant. Montage durch eigenen Mitarbeiter mit festem Gehalt → fällt sowieso an, weglassen.</p>`,
+ fehler:`Die Begründung vergessen. Auch für weggelassene Posten gibt es Punkte.`,
+ gens:[],cases:["cleanwave","fs27"]},
+
+{id:"sens",st:2,t:"Sensitivitätsanalyse der NWA",le:"LE 15",fq:1,min:25,
+ kern:"Bei welchem Gewicht kippt die Entscheidung der Nutzwertanalyse? Gewicht = x, Gleichung aufstellen, gleichsetzen.",
+ kl:"In <b>1 von 4 Klausuren</b> (SoSe 2025, Teil 2b), dazu Fallsammlung 2.10 und dreimal auf den LE-15-Folien.",
+ merk:[["Rechenweg Sensitivitätsanalyse?","Ein Gewicht = x, das andere = Rest − x, alle übrigen fest.<br>Gesamtnutzwert A(x) = Gesamtnutzwert B(x) → nach x auflösen.","F"],
+  ["Nur Nutzwertpunkte gegeben?","WP = NWP ÷ Gewicht","F"]],
+ rezept:`<ol><li>Fehlende WP: NWP ÷ Gewicht.</li><li>Gesamtnutzwert beider Alternativen mit x aufschreiben.</li><li>Gleichsetzen, x auf 4 Stellen.</li><li>Satz: „Ab einem Gewicht von … gewinnt …“</li></ol>`,
+ bsp:`<p>A: 70x + 90(0,7 − x) + 24 = 87 − 20x<br>B: 90x + 60(0,7 − x) + 24 = 66 + 30x<br>87 − 20x = 66 + 30x → <b>x = 0,42</b></p>`,
+ fehler:`Die festen Kriterien als Zahl in beiden Gleichungen mitnehmen.`,
+ gens:["sens"],cases:["sens-sose25","fs210"]},
+
+{id:"orga",st:3,t:"Organigramm, Leitungssysteme",le:"LE 9",fq:1,min:15,
+ kern:"Wer ist wem unterstellt? Einmal in einer Klausur mit 8 kurzen Wissensfragen.",
+ kl:"Reiterstaffel-Klausur, Teil 3.",
+ merk:[["Stellenarten?","<b>Instanz</b>: entscheidet und weist an · <b>Ausführungsstelle</b>: arbeitet · <b>Stabsstelle</b>: berät, darf nicht anweisen. Instanz + Ausführungsstelle = Linienstellen."],
+  ["Einliniensystem und seine Vorteile?","Jede Stelle hat genau <b>einen</b> Vorgesetzten. Vorteile: eindeutige Weisungen, klare Kommunikationswege, keine Kompetenzkonflikte. Nachteil: lange Dienstwege."],
+  ["Organigramm: Was, welche Formen?","Grafische Darstellung der Aufbauorganisation. Vertikal, horizontal, Säulenform. Abteilungen nach Aufgaben = Artteilung."]],
+ rezept:"",bsp:"",fehler:"",gens:[],cases:["bildung"]},
+
+{id:"npm",st:3,t:"New Public Management (Multiple Choice)",le:"LE 12",fq:1,min:10,
+ kern:"Drei Multiple-Choice-Fragen mit je einem Satz Begründung.",
+ kl:"Reiterstaffel-Klausur, Teil 4.",
+ merk:[["Bürokratiemodell nach Max Weber?","Feste Hierarchie, klare Zuständigkeiten, Handeln nach Regeln, <b>Trennung von Amt und Privatem</b>. Ziel: keine Willkür."],
+  ["Inputsteuerung vs. Outputsteuerung?","Input: steuert die <b>Ressourcen</b> (Personal, Geld). Output: steuert über die <b>Ergebnisse</b> (Ziele erreicht?). NPM will mehr Output."],
+  ["Dezentrale Ressourcenverantwortung?","Eine Stelle ist für die <b>Aufgabe und die Mittel</b> dafür zugleich verantwortlich."]],
+ rezept:"",bsp:"",fehler:"",gens:[],cases:["npm-mc"]},
+
+{id:"verlauf",st:3,t:"Kostenverläufe",le:"LE 3",fq:1,min:10,
+ kern:"Wie ändern sich die Kosten, wenn die Menge steigt?",
+ kl:"SoSe 2025, Teil 4 (Lücken füllen).",
+ merk:[["Die Kostenverläufe?","<b>fix</b>: bleiben gleich (Miete) · <b>proportional</b>: steigen gleich (Benzin je km) · <b>degressiv</b>: steigen langsamer (Mengenrabatt) · <b>progressiv</b>: steigen schneller (Nachtzuschlag) · <b>regressiv</b>: sinken (Heizung im vollen Hörsaal) · <b>sprungfix</b>: Sprung bei Kapazitätsgrenze"]],
+ rezept:"",bsp:"",fehler:"",gens:[],cases:["kostenverlauf"]},
+
+{id:"grund",st:3,t:"Grundbegriffe (LE 1)",le:"LE 1",fq:0,min:5,
+ kern:"Kam in keiner der 4 Klausuren direkt dran. Zwei Sätze reichen.",
+ kl:"Höchstens als Einstiegsfrage.",
+ merk:[["Minimal- vs. Maximalprinzip?","Minimal: Ziel fest, möglichst wenig Mittel (Verwaltung, § 7 BHO). Maximal: Mittel fest, möglichst viel erreichen."]],
+ rezept:"",bsp:"",fehler:"",gens:[],cases:[]}
+];
+const DROP=["Funktionsbereiche, Betriebstypen, Formen öffentlicher Unternehmen, Zielhierarchie","Aufwand/Ertrag, kalkulatorische Wagnisse, internes/externes Rechnungswesen","Liquiditätsgrade 2 und 3, Grenzkosten, Fluktuations- und Krankenquote","Dynamische Amortisationsdauer, IZF mit p,q-Formel","Leitungsspanne, AKV-Prinzip, Matrixorganisation, Geschäftsverteilungsplan","Präferenzmatrix, Datenschutz-Details, OSI-Schichten"];
+
+/* ---------- APP ---------- */
+const ST={1:{n:"Stufe 1 · Muss sitzen",d:"Kommt in fast jeder Klausur. Damit allein kannst du bestehen."},2:{n:"Stufe 2 · Extrapunkte",d:"Kommt in etwa jeder zweiten Klausur. Erst wenn Stufe 1 sitzt."},3:{n:"Stufe 3 · Nur kurz lesen",d:"Selten und wenige Punkte. Am Ende einmal durchlesen, reicht."}};
+const ALLG=[WKG].concat(GEN),GBY=id=>ALLG.find(g=>g.id===id),CBY=id=>FAELLE.find(f=>f.id===id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S=LS.get('kfbwl3',{done:{},known:[],lvl:1});const known=new Set(S.known);const save=()=>{S.known=[...known];LS.set('kfbwl3',S)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=s=>{s=String(s).trim().replace(/\s|€|%/g,'').replace('−','-');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return parseFloat(s)};
+// Merk-Karten
+const CARDS=[];TOPICS.forEach(t=>t.merk.forEach((m,i)=>CARDS.push({id:t.id+i,t,q:m[0],a:m[1],f:m[2]==="F"})));
+
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='topic'?'plan':v)));window.scrollTo(0,0)}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);if(b.dataset.v==='plan')drawPlan()}));
+
+// ---------- Plan ----------
+function drawPlan(){
+ let h='';
+ [1,2,3].forEach(s=>{const ts=TOPICS.filter(t=>t.st===s),d=ts.filter(t=>S.done[t.id]).length;
+  h+=`<section class="stufe s${s}"><div class="sh"><h2>${ST[s].n}</h2><span class="cnt">${d} / ${ts.length}</span></div><p class="small">${ST[s].d}</p><div class="bar"><i style="width:${d/ts.length*100}%"></i></div>`+
+  ts.map((t,i)=>`<button class="trow${S.done[t.id]?' done':''}" data-t="${t.id}"><span class="ck" aria-hidden="true">${S.done[t.id]?'✓':(s<3?i+1:'·')}</span><span class="tt"><b>${t.t}</b><span class="small">${t.le} · ${t.fq?`in ${t.fq} von 4 Klausuren`:'in keiner Klausur'} · ca. ${t.min} Min.</span></span><span class="go" aria-hidden="true">›</span></button>`).join('')+`</section>`});
+ h+=`<details class="dd"><summary>Bewusst weggelassen</summary><div class="in"><p class="small">Kam in keiner der 4 Altklausuren dran. Musst du nicht lernen.</p><ul>${DROP.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`;
+ $('plist').innerHTML=h;
+}
+$('plist').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)openTopic(b.dataset.t)});
+
+// ---------- Thema ----------
+let curT=null;
+function openTopic(id){
+ const t=TOPICS.find(x=>x.id===id);curT=t;
+ const sec=(n,ti,body)=>body?`<div class="sec"><h3><span class="num">${n}</span>${ti}</h3>${body}</div>`:'';
+ let n=1,h=`<button class="back" id="t-back">‹ Zurück zum Plan</button>
+ <div class="thead s${t.st}"><span class="badge">${ST[t.st].n}</span><h2>${t.t}</h2><p class="small">${t.le} · ${t.fq?`in ${t.fq} von 4 Klausuren`:'in keiner Klausur'} · ca. ${t.min} Min.</p></div>
+ <p class="kern">${t.kern}</p><div class="box ye"><b>In der Klausur:</b> ${t.kl}</div>`;
+ h+=sec(n++,'Das musst du auswendig können',`<div class="merk">${t.merk.map(m=>`<div class="mk">${m[2]==='F'?'<span class="tg fk">F</span>':''}<b class="mq">${m[0]}</b><div>${m[1]}</div></div>`).join('')}</div>`);
+ if(t.rezept)h+=sec(n++,'So rechnest du',t.rezept);
+ if(t.bsp)h+=sec(n++,'Beispiel aus der Klausur',t.bsp);
+ if(t.fehler)h+=sec(n++,'Häufigster Fehler',`<p class="warn">${t.fehler}</p>`);
+ if(t.gens.length)h+=sec(n++,'Selbst rechnen',`<div class="chips" id="tg-chips">${t.gens.map((g,i)=>`<button class="chip${i?'':' on'}" data-g="${g}">${GBY(g).t}</button>`).join('')}</div><div id="t-trainer"></div>`);
+ if(t.cases.length)h+=sec(n++,'Altklausur-Aufgaben',`<p class="small">Auf Papier rechnen, dann Lösung aufklappen.</p>`+t.cases.map(c=>caseHtml(CBY(c))).join(''));
+ h+=`<button class="btn big ${S.done[t.id]?'':'pri'}" id="t-done">${S.done[t.id]?'✓ Kann ich – zurücksetzen':'Kann ich ✓'}</button>`;
+ const nx=TOPICS[TOPICS.indexOf(t)+1];if(nx)h+=`<button class="btn big" id="t-next">Nächstes Thema: ${nx.t} ›</button>`;
+ $('tbody').innerHTML=h;show('topic');
+ $('t-back').addEventListener('click',()=>{drawPlan();show('plan')});
+ $('t-done').addEventListener('click',()=>{S.done[t.id]=!S.done[t.id];save();openTopic(t.id)});
+ if(nx)$('t-next').addEventListener('click',()=>openTopic(nx.id));
+ if(t.gens.length){const tr=mkTrainer($('t-trainer'));tr.load(t.gens[0]);
+  $('tg-chips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;document.querySelectorAll('#tg-chips .chip').forEach(x=>x.classList.toggle('on',x===b));tr.load(b.dataset.g)})}
+}
+function caseHtml(f){if(!f)return'';return `<details class="dd"><summary>${f.t}<br><span class="small" style="font-weight:400">${f.src}</span></summary><div class="in">${f.x?`<div>${f.x}</div>`:''}${f.p.map(q=>`<p><b>${q.q}</b></p><details class="sol"><summary>Lösung zeigen</summary>${q.a}</details>`).join('')}</div></details>`}
+
+// ---------- Rechentrainer ----------
+function mkTrainer(root){
+ let cur=null,g=null,tries=0,hits=0;
+ root.innerHTML=`<div class="task"></div><div class="row"><button class="btn pri" data-a="c">Prüfen</button><button class="btn" data-a="s">Lösungsweg</button><button class="btn ye" data-a="n">Neue Zahlen</button></div><div class="small sc" style="margin-top:8px"></div>`;
+ const task=root.querySelector('.task'),sc=root.querySelector('.sc');
+ function nw(){cur=g.g();task.innerHTML=`<div class="tx">${cur.h}</div>`+cur.f.map((x,i)=>`<div class="fld"><label>${x.l}</label><input ${x.txt?'autocapitalize="characters"':'inputmode="decimal"'} autocomplete="off" aria-label="${esc(x.l)}"><div class="res"></div></div>`).join('')+`<div class="steps">${cur.s}</div>`;sc.textContent=''}
+ function chk(showAll){let ok=0;task.querySelectorAll('.fld').forEach((fl,i)=>{const x=cur.f[i],v=fl.querySelector('input').value,res=fl.querySelector('.res');let good;
+   if(x.txt!==undefined)good=v.trim().toUpperCase()===x.txt.toUpperCase();
+   else{let n=num(v);if(isNaN(n)&&x.z&&v.trim()==='')n=0;if(x.z&&/^[-–—]$/.test(v.trim()))n=0;good=!isNaN(n)&&Math.abs(n-x.ans)<=x.tol}
+   const tried=showAll||v!==''||x.z;
+   res.textContent=good?'Richtig':(tried?'Richtig wäre: '+(x.txt!==undefined?x.txt:(x.z&&!x.ans?'leer (entwerten)':de(x.ans,Math.abs(x.ans)<1&&x.ans%1?4:(x.ans%1?2:0)))):'');
+   fl.classList.toggle('ok',good);fl.classList.toggle('no',!good&&tried);if(good)ok++});return ok}
+ root.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
+  if(b.dataset.a==='c'){const ok=chk(false);tries+=cur.f.length;hits+=ok;sc.textContent=`${ok} von ${cur.f.length} richtig · diese Sitzung: ${hits}/${tries}`}
+  if(b.dataset.a==='s'){chk(true);task.querySelector('.steps').classList.add('on')}
+  if(b.dataset.a==='n')nw()});
+ return {load(id){g=GBY(id);nw()}};
+}
+// Üben-Tab
+$('gen').innerHTML=[1,2,3].map(s=>TOPICS.filter(t=>t.st===s&&t.gens.length).map(t=>`<optgroup label="${s===1?'★ ':''}${t.t}">${t.gens.map(id=>`<option value="${id}">${GBY(id).t}</option>`).join('')}</optgroup>`).join('')).join('');
+const TR=mkTrainer($('u-trainer'));$('gen').value=LS.get('kfbwl3g','regeln');if(!$('gen').value)$('gen').value='regeln';TR.load($('gen').value);
+$('gen').addEventListener('change',()=>{LS.set('kfbwl3g',$('gen').value);TR.load($('gen').value)});
+
+// ---------- Abfrage ----------
+if(S.shuf===undefined)S.shuf=true;if(!S.off)S.off=[];
+let deck=[],pos=0;
+const pool=()=>CARDS.filter(c=>c.t.st<=S.lvl&&!S.off.includes(c.t.id)&&(!S.fonly||c.f));
+function build(){deck=pool().filter(c=>!(S.hideK&&known.has(c.id)));if(S.shuf)deck=shuf(deck);pos=0;card()}
+function bar(){
+ const ts=TOPICS.filter(t=>t.st<=S.lvl),on=ts.filter(t=>!S.off.includes(t.id));
+ $('tsel').innerHTML='<button class="chip" data-a="all">Alle</button><button class="chip" data-a="none">Keine</button>'+ts.map(t=>`<button class="chip${S.off.includes(t.id)?'':' on'}" data-tp="${t.id}">${t.t}</button>`).join('');
+ $('tsum').textContent=on.length===ts.length?`Themen: alle ${ts.length} (antippen zum Ein-/Ausblenden)`:`Themen: ${on.length} von ${ts.length} eingeblendet`;
+ document.querySelectorAll('#lvl .chip').forEach(b=>b.classList.toggle('on',+b.dataset.l===S.lvl));
+ $('t-hide').classList.toggle('on',!!S.hideK);$('t-shuf').classList.toggle('on',!!S.shuf);$('t-f').classList.toggle('on',!!S.fonly);
+ $('t-shuf').textContent=S.shuf?'Gemischt':'Sortiert nach Plan';
+}
+function card(){bar();const el=$('card');el.classList.remove('flip');
+ const all=pool(),k=all.filter(c=>known.has(c.id)).length;$('pbar').style.width=(all.length?k/all.length*100:0)+'%';$('ptxt').textContent=`${k} von ${all.length} sitzen`;
+ $('pcnt').textContent=deck.length&&pos<deck.length?`Karte ${pos+1} / ${deck.length}`:'';
+ if(!all.length){el.innerHTML='<div class="q">Keine Karten in dieser Auswahl.</div><div class="hint">Blende Themen ein oder nimm eine Stufe dazu.</div>';return}
+ if(!deck.length){el.innerHTML='<div class="q">Alles gewusst!</div><div class="hint">Schalte „Gewusste ausblenden“ aus oder nimm die nächste Stufe dazu.</div>';return}
+ if(pos>=deck.length){el.innerHTML='<div class="q">Stapel durch!</div><div class="hint">Tippe auf „Nochmal“, um neu zu starten.</div>';return}
+ const c=deck[pos];el.innerHTML=`<div class="tag"><span class="tg">${c.t.t}</span>${c.f?'<span class="tg fk">F Formel</span>':''}${known.has(c.id)?'<span class="tg">sitzt</span>':''}</div><div class="q">${c.q}</div><div class="a">${c.a}</div><div class="hint">Tippen zum Umdrehen</div>`}
+$('card').addEventListener('click',()=>$('card').classList.toggle('flip'));
+$('card').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('card').classList.toggle('flip')}});
+$('b-ok').addEventListener('click',()=>{if(pos<deck.length){known.add(deck[pos].id);save();pos++;card()}});
+$('b-again').addEventListener('click',()=>{if(pos>=deck.length){build();return}const c=deck.splice(pos,1)[0];known.delete(c.id);save();deck.push(c);card()});
+$('b-prev').addEventListener('click',()=>{if(pos>0){pos--;card()}});
+$('b-reset').addEventListener('click',()=>{known.clear();save();build()});
+$('lvl').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lvl=+b.dataset.l;save();build()});
+$('tsel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ts=TOPICS.filter(t=>t.st<=S.lvl).map(t=>t.id);
+ if(b.dataset.a==='all')S.off=S.off.filter(x=>!ts.includes(x));else if(b.dataset.a==='none')S.off=[...new Set(S.off.concat(ts))];
+ else{const id=b.dataset.tp;S.off=S.off.includes(id)?S.off.filter(x=>x!==id):[...S.off,id]}save();build()});
+$('t-shuf').addEventListener('click',()=>{S.shuf=!S.shuf;save();build()});
+$('t-f').addEventListener('click',()=>{S.fonly=!S.fonly;save();build()});
+$('t-hide').addEventListener('click',()=>{S.hideK=!S.hideK;save();build()});
+
+// ---------- Merkzettel ----------
+$('mlist').innerHTML=[1,2,3].map(s=>`<h2 class="mh s${s}">${ST[s].n}</h2>`+TOPICS.filter(t=>t.st===s).map(t=>`<h3>${t.t}</h3><div class="fbox">${t.merk.map(m=>`<div class="fm"><span class="fl">${m[0]}</span><span class="fx">${m[1]}</span></div>`).join('')}</div>`).join('')).join('');
+
+drawPlan();build();
+
 }
 </script>
 </body>
